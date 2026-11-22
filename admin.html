@@ -5,36 +5,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-body{font-family:Poppins,sans-serif;background:#f1f5fb;-webkit-tap-highlight-color:transparent}
-.hero{background:linear-gradient(135deg,#0a7bf2,#0654b3);box-shadow:0 12px 24px -12px #0a7bf2cc}
-.hero option{color:#0a192f}
-.tile{background:#fff;border-radius:18px;padding:10px 2px;box-shadow:0 1px 3px #0a192f14}
-.tile b{display:block;font-size:20px;line-height:1.2}.tile small{font-size:10px;font-weight:700;color:#64748b}
-#tabRow{display:none}
-.bn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 6px;font-size:10px;font-weight:700;color:#94a3b8;position:relative}
-.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;display:inline-block}
-.bn .ic{width:22px;height:22px;stroke-width:1.9}summary .ic{color:#0a7bf2}.bn.on{color:#0a7bf2}
-.bn.on::before{content:"";position:absolute;top:0;width:30px;height:3px;border-radius:0 0 4px 4px;background:#0a7bf2}
-details,#list>div,.bg-white.rounded-2xl{box-shadow:0 1px 3px #0a192f12}
-input,select,textarea{font-size:16px!important}
-button{transition:transform .08s}button:active{transform:scale(.96)}
-</style><style>@media print{body *{visibility:hidden!important}#notaIsi,#notaIsi *{visibility:visible!important}#notaIsi{position:absolute;left:0;top:0;width:100%;box-shadow:none!important}}</style>
+<style>body{font-family:Poppins,sans-serif;background:#eef6ff}</style><style>@media print{body *{visibility:hidden!important}#notaIsi,#notaIsi *{visibility:visible!important}#notaIsi{position:absolute;left:0;top:0;width:100%;box-shadow:none!important}}</style>
 </head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
-<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 011-1h8a1 1 0 011 1v16M14 9h5a1 1 0 011 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></symbol>
-<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21v-8"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-<symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v14a2 2 0 01-2 2H6a2 2 0 01-2-2zM16 9h4v10a2 2 0 01-2 2M8 9h4M8 13h4M8 17h4"/></symbol>
-<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.8A8 8 0 1121 12z"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
-</defs></svg>
 <div id="login" class="fixed inset-0 bg-[#0a192f] z-50 flex items-center justify-center p-4"><div class="bg-white w-full max-w-sm p-8 rounded-[28px] text-center">
 <div class="w-12 h-12 bg-[#0a7bf2] rounded-2xl mx-auto flex items-center justify-center text-white font-bold">EV</div>
 <h1 class="font-bold mt-3">Era Visual Admin</h1>
@@ -43,22 +15,22 @@ button{transition:transform .08s}button:active{transform:scale(.96)}
 <button id="btnMasuk" onclick="doLogin()" class="w-full bg-[#0a7bf2] text-white font-bold p-3 rounded-xl mt-3">Masuk</button></div></div>
 
 <div id="app" class="hidden">
-<header class="sticky top-0 z-20 text-white" style="background:linear-gradient(135deg,#0a7bf2,#0654b3);padding-top:env(safe-area-inset-top)"><div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
-<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center font-bold">EV</div><div><p class="font-bold text-sm leading-4">Era Visual Admin</p><p id="info" class="text-[11px] opacity-80"></p></div></div>
-<div class="flex items-center gap-2"><button id="btnInstall" onclick="installAdmin()" class="bg-white/20 px-3 h-10 rounded-full text-[11px] font-bold"><svg class="ic"><use href="#i-install"/></svg> Install</button><button onclick="loadData()" aria-label="Muat ulang" class="bg-white/20 w-10 h-10 rounded-full text-lg">⟳</button></div></div></header>
-<div class="max-w-4xl mx-auto p-4" style="padding-bottom:6.5rem">
-<div id="tabRow" class="flex gap-2 mb-4 overflow-x-auto"><button id="tOrder" onclick="showTab('order')" class="px-5 py-2 rounded-full text-[12px] font-bold border bg-[#0a7bf2] text-white border-[#0a7bf2]">Order</button><button id="tBerita" onclick="showTab('berita')" class="px-5 py-2 rounded-full text-[12px] font-bold border bg-white">Berita</button><button id="tRingkas" onclick="showTab('ringkas')" class="px-5 py-2 rounded-full text-[12px] font-bold border bg-white">Ringkasan</button><button id="tKal" onclick="showTab('kalender')" class="px-5 py-2 rounded-full text-[12px] font-bold border bg-white">Kalender</button></div>
+<div class="bg-white border-b sticky top-0 z-10"><div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+<div><p class="font-bold text-sm">Era Visual Admin</p><p id="info" class="text-[11px] text-gray-400"></p></div>
+<div class="flex items-center gap-2"><button id="btnInstall" onclick="installAdmin()" class="bg-[#0a7bf2] text-white px-4 py-2 rounded-full text-[11px] font-bold">📲 Install Aplikasi</button><button onclick="loadData()" class="bg-[#eef6ff] text-[#0a7bf2] px-4 py-2 rounded-full text-[11px] font-bold">Muat ulang</button></div></div></div>
+<div class="max-w-6xl mx-auto p-4">
+<div class="flex gap-2 mb-4 overflow-x-auto"><button id="tOrder" onclick="showTab('order')" class="px-5 py-2 rounded-full text-[12px] font-bold border bg-[#0a7bf2] text-white border-[#0a7bf2]">Order</button><button id="tBerita" onclick="showTab('berita')" class="px-5 py-2 rounded-full text-[12px] font-bold border bg-white">Berita</button><button id="tRingkas" onclick="showTab('ringkas')" class="px-5 py-2 rounded-full text-[12px] font-bold border bg-white">Ringkasan</button><button id="tKal" onclick="showTab('kalender')" class="px-5 py-2 rounded-full text-[12px] font-bold border bg-white">Kalender</button></div>
 <div id="viewOrder">
-<details class="bg-white rounded-2xl border p-4 mb-4"><summary class="font-bold text-[13px] cursor-pointer"><svg class="ic"><use href="#i-gear"/></svg> Pengaturan toko <span class="font-normal text-gray-400">(status kantor, owner, jam buka)</span></summary><div id="kantorAdm" class="grid md:grid-cols-2 gap-4 mt-3">
+<div id="kantorAdm" class="grid md:grid-cols-2 gap-4 mb-4">
 <details class="bg-white rounded-2xl border border-blue-100 p-4">
-<summary class="font-bold text-[13px] cursor-pointer"><svg class="ic"><use href="#i-building"/></svg> Status Kantor: <span id="kStatusTeks" class="text-[#0a7bf2]">...</span></summary>
+<summary class="font-bold text-[13px] cursor-pointer">🏢 Status Kantor: <span id="kStatusTeks" class="text-[#0a7bf2]">...</span></summary>
 <div id="kantorTombol" class="grid grid-cols-2 gap-2 mt-3"></div>
 <p id="kOto" class="hidden text-[11px] text-red-600 font-semibold mt-3 leading-5"></p>
 <p id="kKet" class="text-[12px] font-semibold mt-3 leading-5"></p>
 <p class="text-[11px] text-gray-400 mt-2 leading-5">Mengatur situs: lencana BUKA/TUTUP/LIBUR, form pesan, dan jawaban chat. Libur dari Kalender hanya berlaku saat Otomatis.</p>
 </details>
 <details class="bg-white rounded-2xl border border-blue-100 p-4">
-<summary class="font-bold text-[13px] cursor-pointer"><svg class="ic"><use href="#i-user"/></svg> Status Owner: <span id="oStatusTeks" class="text-[#0a7bf2]">...</span></summary>
+<summary class="font-bold text-[13px] cursor-pointer">👤 Status Owner: <span id="oStatusTeks" class="text-[#0a7bf2]">...</span></summary>
 <div id="ownerTombol"></div>
 <div id="ownerKeluar" class="hidden mt-3 p-3 rounded-xl bg-[#f6faff] border">
 <input id="oCatatan" maxlength="60" placeholder="Catatan (misalnya: rumah Pak Budi)" class="w-full bg-white border p-3 rounded-xl text-sm">
@@ -68,7 +40,7 @@ button{transition:transform .08s}button:active{transform:scale(.96)}
 <p class="text-[11px] text-gray-400 mt-3 leading-5">Hanya mengatur halaman Kantor (denah). Tidak membuka atau menutup situs. Saat kantor tutup atau libur, halaman Kantor menampilkan "tidak di kantor".</p>
 </details>
 <details class="md:col-span-2 bg-white rounded-2xl border border-blue-100 p-4">
-<summary class="font-bold text-[13px] cursor-pointer"><svg class="ic"><use href="#i-clock"/></svg> Jam Buka: <span id="jamTeks" class="text-[#0a7bf2]">08.00 - 21.00 WITA</span></summary>
+<summary class="font-bold text-[13px] cursor-pointer">🕘 Jam Buka: <span id="jamTeks" class="text-[#0a7bf2]">08.00 - 21.00 WITA</span></summary>
 <div class="grid grid-cols-2 gap-3 mt-3">
 <label class="text-[11px] font-bold text-gray-400">Buka<input id="jamBuka" type="time" class="w-full bg-[#f6faff] border p-3 rounded-xl text-sm mt-1 text-[#0a192f]"></label>
 <label class="text-[11px] font-bold text-gray-400">Tutup<input id="jamTutup" type="time" class="w-full bg-[#f6faff] border p-3 rounded-xl text-sm mt-1 text-[#0a192f]"></label>
@@ -77,14 +49,17 @@ button{transition:transform .08s}button:active{transform:scale(.96)}
 <p class="text-[11px] text-gray-400 mt-3 leading-5">Berlaku untuk semua hari (WITA). Dipakai di beranda, form pesan, halaman Kantor, dan jawaban chat. Server juga menolak pesanan di luar jam ini. Hari libur diatur di menu Kalender.</p>
 </details>
 </div>
-</details>
-<div class="hero rounded-3xl p-5 mb-3 text-white"><p class="text-[11px] opacity-80 font-semibold">Omzet hari ini</p><p id="omHari" class="text-3xl font-bold mt-1">Rp0</p>
-<div class="grid grid-cols-2 gap-3 mt-4"><div class="bg-white/15 rounded-2xl p-3 min-w-0"><select id="bulan" onchange="render()" class="bg-transparent text-white text-[11px] font-semibold w-full"></select><p id="omBulan" class="text-base font-bold mt-1">Rp0</p></div>
-<div class="bg-white/15 rounded-2xl p-3"><p class="text-[11px] font-semibold">Omzet total</p><p id="omTotal" class="text-base font-bold mt-1">Rp0</p></div></div></div>
-<div class="grid grid-cols-4 gap-2 mb-4 text-center"><div class="tile"><b id="total">0</b><small>Total</small></div><div class="tile"><b id="menunggu" class="text-yellow-600">0</b><small>Menunggu</small></div><div class="tile"><b id="konf" class="text-blue-600">0</b><small>Dikonfirmasi</small></div><div class="tile"><b id="selesai" class="text-green-600">0</b><small>Selesai</small></div></div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+<div class="bg-white p-4 rounded-2xl border"><p class="text-[11px] text-gray-400 font-bold">Total order</p><p id="total" class="text-2xl font-bold">0</p></div>
+<div class="bg-yellow-50 p-4 rounded-2xl border"><p class="text-[11px] text-yellow-700 font-bold">Menunggu</p><p id="menunggu" class="text-2xl font-bold text-yellow-600">0</p></div>
+<div class="bg-blue-50 p-4 rounded-2xl border"><p class="text-[11px] text-blue-700 font-bold">Dikonfirmasi</p><p id="konf" class="text-2xl font-bold text-blue-600">0</p></div>
+<div class="bg-green-50 p-4 rounded-2xl border"><p class="text-[11px] text-green-700 font-bold">Selesai</p><p id="selesai" class="text-2xl font-bold text-green-600">0</p></div>
+<div class="bg-white p-4 rounded-2xl border"><p class="text-[11px] text-gray-400 font-bold">Omzet hari ini</p><p id="omHari" class="text-lg font-bold text-[#0a7bf2]">Rp0</p></div>
+<div class="bg-white p-4 rounded-2xl border"><select id="bulan" onchange="render()" class="text-[11px] text-gray-400 font-bold bg-transparent -ml-1 max-w-full"></select><p id="omBulan" class="text-lg font-bold text-[#0a7bf2]">Rp0</p></div>
+<div class="col-span-2 md:col-span-1 bg-white p-4 rounded-2xl border"><p class="text-[11px] text-gray-400 font-bold">Omzet total</p><p id="omTotal" class="text-lg font-bold text-[#0a7bf2]">Rp0</p></div></div>
 <div id="lamaBar" class="hidden bg-yellow-50 border border-yellow-300 text-yellow-800 text-[13px] font-semibold rounded-2xl px-4 py-3 mb-3"></div>
 <div id="baruBar" class="hidden flex justify-between items-center gap-3 bg-red-50 border border-red-200 text-red-700 text-[13px] font-semibold rounded-2xl px-4 py-3 mb-3"></div>
-<div class="flex justify-end mb-3"><button onclick="unduhRekap()" class="bg-white border border-blue-100 text-[#0a7bf2] text-[12px] font-bold px-4 py-2 rounded-full"><svg class="ic"><use href="#i-install"/></svg> Unduh rekap bulan yang dipilih</button></div>
+<div class="flex justify-end mb-3"><button onclick="unduhRekap()" class="bg-white border border-blue-100 text-[#0a7bf2] text-[12px] font-bold px-4 py-2 rounded-full">⬇️ Unduh rekap bulan yang dipilih</button></div>
 <input id="q" oninput="render()" placeholder="Cari nama, no order, cabang, layanan, WA" class="w-full bg-white border p-3 rounded-2xl text-sm mb-3">
 <div id="chips" class="flex gap-2 mb-4 overflow-x-auto"></div>
 <div id="list" class="space-y-3"></div></div>
@@ -124,17 +99,12 @@ button{transition:transform .08s}button:active{transform:scale(.96)}
 <div class="bg-white p-4 rounded-2xl border mt-4"><p class="font-bold text-sm mb-3">Berita terbaru</p><div id="listBerita" class="space-y-2"></div></div></div>
 </div></div>
 
-<nav id="botnav" class="fixed bottom-0 inset-x-0 z-20 bg-white border-t grid grid-cols-4" style="padding-bottom:env(safe-area-inset-bottom)">
-<button data-t="order" onclick="showTab('order')" class="bn on"><svg class="ic"><use href="#i-receipt"/></svg>Order</button>
-<button data-t="ringkas" onclick="showTab('ringkas')" class="bn"><svg class="ic"><use href="#i-chart"/></svg>Ringkasan</button>
-<button data-t="kalender" onclick="showTab('kalender')" class="bn"><svg class="ic"><use href="#i-cal"/></svg>Kalender</button>
-<button data-t="berita" onclick="showTab('berita')" class="bn"><svg class="ic"><use href="#i-news"/></svg>Berita</button></nav>
 <div id="notaBox" class="hidden fixed inset-0 z-[60] bg-black/50 overflow-y-auto p-4">
   <div class="max-w-md mx-auto">
     <div id="notaIsi" class="bg-white rounded-2xl p-6 shadow-xl text-[#0a192f]"></div>
     <div class="grid grid-cols-2 gap-2 mt-3">
-      <button onclick="window.print()" class="bg-[#0a7bf2] text-white font-bold text-[13px] p-3 rounded-xl"><svg class="ic"><use href="#i-print"/></svg> Cetak / Simpan PDF</button>
-      <button onclick="notaWA()" class="bg-[#25D366] text-white font-bold text-[13px] p-3 rounded-xl"><svg class="ic"><use href="#i-chat"/></svg> Kirim lewat WA</button>
+      <button onclick="window.print()" class="bg-[#0a7bf2] text-white font-bold text-[13px] p-3 rounded-xl">🖨️ Cetak / Simpan PDF</button>
+      <button onclick="notaWA()" class="bg-[#25D366] text-white font-bold text-[13px] p-3 rounded-xl">💬 Kirim lewat WA</button>
     </div>
     <button onclick="tutupNota()" class="w-full mt-2 bg-white text-[#0a192f] font-bold text-[13px] p-3 rounded-xl">Tutup</button>
   </div>
@@ -194,4 +164,386 @@ function render(){
   const now=new Date(),sum=f=>all.filter(x=>!is(x,'Dibatalkan')).filter(x=>{const d=new Date(x.tgl);return !isNaN(d)&&f(d)}).reduce((a,x)=>a+num(x.omzet),0);
   $('omHari').textContent=rp(sum(d=>d.toDateString()===now.toDateString()));
   const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-  const months=[...new Set(all
+  const months=[...new Set(all.map(x=>new Date(x.tgl)).filter(d=>!isNaN(d)).map(ym).concat(ym(now)))].sort().reverse();
+  const sel=$('bulan'),cur=sel.value||ym(now);
+  sel.innerHTML=months.map(m=>`<option value="${m}">Omzet ${new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</option>`).join('');
+  sel.value=months.includes(cur)?cur:ym(now);
+  $('omBulan').textContent=rp(sum(d=>ym(d)===sel.value));
+  $('omTotal').textContent=rp(sum(()=>true));
+  $('chips').innerHTML=FILTERS.map(f=>`<button onclick="setFilter('${f}')" class="px-4 py-2 rounded-full text-[12px] font-bold border ${f===filter?'bg-[#0a7bf2] text-white border-[#0a7bf2]':'bg-white'}">${f}</button>`).join('');
+  const rows=all.filter(x=>(filter==='Semua'||is(x,filter))&&Object.values(x).join(' ').toLowerCase().includes(q));
+  $('list').innerHTML=rows.length?rows.map(d=>{
+    const done=is(d,'Selesai'),conf=is(d,'Dikonfirmasi');
+    const badge=is(d,'Dibatalkan')?'bg-red-100 text-red-700':done?'bg-green-100 text-green-700':conf?'bg-blue-100 text-blue-700':'bg-yellow-100 text-yellow-700';
+    return `<div class="bg-white p-4 rounded-[20px] border shadow-sm">
+      <div class="flex justify-between gap-2"><div>
+        <p class="font-bold text-[13px]">${esc(d.no)}${isLama(d)?' <span class="ml-1 text-[10px] bg-yellow-400 text-yellow-900 px-2 py-0.5 rounded-full">Menunggu lama</span>':''}${isBaru(d)?' <span class="ml-1 text-[10px] bg-red-500 text-white px-2 py-0.5 rounded-full">BARU</span>':''}</p>
+        <p class="text-[11px] text-gray-400 mt-1">${esc(fmt(d.tgl))}</p>
+        <p class="font-bold text-[14px] mt-2">${esc(d.nama)} <span class="text-[11px] font-normal text-gray-500">${esc(d.cabang)}</span></p>
+        <p class="text-[11px] text-gray-500 mt-1">${esc(d.layanan)}${d.detail?' - '+esc(d.detail):''}</p>
+        <p class="text-[11px] text-[#0a7bf2] font-bold mt-2">${d.wa?esc(d.wa):'Nomor WA kosong'}</p></div>
+        <span class="text-[10px] font-bold px-3 py-1 rounded-full h-fit ${badge}">${esc(d.status)}</span></div>
+      <div class="flex gap-2 mt-4">
+        <select onchange="ubah('${esc(d.no)}',this.value)" class="flex-1 bg-[#f6faff] border text-[11px] p-3 rounded-full font-bold">
+          <option value="">Ubah status</option><option>Menunggu</option><option>Dikonfirmasi</option><option>Selesai</option><option>Dibatalkan</option></select>
+        ${wa(d.wa)?`<a href="https://wa.me/${wa(d.wa)}" target="_blank" rel="noopener" class="bg-[#25D366] text-white px-6 py-3 rounded-full text-[11px] font-bold">WA</a>`:''}
+      </div>
+      ${tombolWA(d)}${tombolNota(d)}
+      <details class="mt-3"><summary class="text-[12px] font-bold text-[#0a7bf2] cursor-pointer">Harga, tip, omzet${num(d.omzet)?' - '+rp(num(d.omzet)):''}</summary>
+        <div class="grid grid-cols-3 gap-2 mt-2">
+          <label class="text-[10px] text-gray-400">Harga<input id="h-${esc(d.no)}" value="${num(d.harga)||''}" inputmode="numeric" oninput="hitung('${esc(d.no)}')" class="w-full bg-[#f6faff] border p-2 rounded-xl text-sm text-black"></label>
+          <label class="text-[10px] text-gray-400">Tip<input id="t-${esc(d.no)}" value="${num(d.tip)||''}" inputmode="numeric" oninput="hitung('${esc(d.no)}')" class="w-full bg-[#f6faff] border p-2 rounded-xl text-sm text-black"></label>
+          <label class="text-[10px] text-gray-400">Omzet<input id="o-${esc(d.no)}" value="${num(d.omzet)||''}" inputmode="numeric" class="w-full bg-[#f6faff] border p-2 rounded-xl text-sm text-black"></label></div>
+        <button onclick="simpanOmzet('${esc(d.no)}')" class="w-full mt-2 bg-[#0a7bf2] text-white text-[12px] font-bold p-2 rounded-xl">Simpan</button></details></div>`;}).join(''):'<p class="text-sm text-gray-400 text-center py-8">Tidak ada order yang cocok.</p>';
+}
+
+function setFilter(f){filter=f;render()}
+
+/* ===== Berita ===== */
+let berita=[],editId=null,busy=false;
+const tabCls=a=>'px-5 py-2 rounded-full text-[12px] font-bold border '+(a?'bg-[#0a7bf2] text-white border-[#0a7bf2]':'bg-white');
+function showTab(t){
+  $('viewOrder').classList.toggle('hidden',t!=='order');
+  $('viewBerita').classList.toggle('hidden',t!=='berita');
+  $('viewRingkas').classList.toggle('hidden',t!=='ringkas');
+  $('viewKal').classList.toggle('hidden',t!=='kalender');
+  $('tOrder').className=tabCls(t==='order');$('tBerita').className=tabCls(t==='berita');$('tRingkas').className=tabCls(t==='ringkas');$('tKal').className=tabCls(t==='kalender');
+  if(t==='kalender')muatKal();
+  if(t==='berita')loadBerita();
+  if(t==='ringkas')renderRingkas();
+}
+async function loadBerita(){
+  $('listBerita').textContent='Memuat...';
+  try{
+    const j=await kirim({action:'daftarBerita'});
+    if(j.ok!==true) throw new Error(j.error||'Tidak bisa terhubung ke server');
+    berita=j.data.reverse();renderBerita();
+  }catch(e){$('listBerita').innerHTML=`<p class="text-xs text-red-600">Gagal memuat berita: ${esc(e.message)}</p>`}
+}
+function renderBerita(){
+  $('listBerita').innerHTML=berita.length?berita.slice(0,10).map(b=>`<div class="bg-[#f6faff] p-3 rounded-2xl border flex justify-between items-center gap-2"><div class="min-w-0"><p class="font-bold text-[13px] truncate">${esc(b.judul)}</p><p class="text-[11px] text-gray-400 truncate">${esc(b.tgl)} - ${esc(String(b.teks||'').slice(0,50))}</p></div><div class="flex gap-1"><button onclick="editBerita('${esc(b.id)}')" class="bg-yellow-100 text-yellow-800 text-[11px] px-3 py-2 rounded-full font-bold">Edit</button><button onclick="hapusBerita('${esc(b.id)}')" class="bg-red-100 text-red-700 text-[11px] px-3 py-2 rounded-full font-bold">Hapus</button></div></div>`).join(''):'<p class="text-sm text-gray-400">Belum ada berita.</p>';
+}
+function editBerita(id){
+  const b=berita.find(x=>x.id===id);if(!b)return;
+  editId=id;$('bJudul').value=b.judul;$('bIsi').value=b.teks;$('bFoto').value=b.foto;
+  $('btnSimpan').textContent='Simpan perubahan';$('editInfo').classList.remove('hidden');scrollTo(0,0);updB();
+}
+function batalEdit(){editId=null;['bJudul','bIsi','bFoto'].forEach(i=>$(i).value='');$('btnSimpan').textContent='Terbitkan berita';$('editInfo').classList.add('hidden');updB()}
+function updB(){
+  $('cnt').textContent=$('bIsi').value.length+' karakter';
+  const f=$('bFoto').value.trim(),im=$('bPrev');
+  if(/^https?:\/\//.test(f)){im.src=f;im.classList.remove('hidden')}else{im.removeAttribute('src');im.classList.add('hidden')}
+}
+const kirim=p=>fetch(API,{method:'POST',body:JSON.stringify({...p,key:KUNCI,perangkat:(localStorage.getItem('ev_perangkat')||'')})}).then(r=>r.json()).then(j=>{if(j&&j.ok===false&&/kunci|percobaan/i.test(j.error||''))keluar(j.error);return j;}).catch(()=>({ok:null}));
+const done=r=>{if(r.ok===false)alert('Gagal menyimpan: '+(r.error||'tidak diketahui'));setTimeout(loadData,r.ok?200:3000)};
+async function simpanBerita(){
+  const judul=$('bJudul').value.trim(),teks=$('bIsi').value.trim(),foto=$('bFoto').value.trim();
+  if(!judul||!teks) return alert('Judul dan isi berita wajib diisi.');
+  if(busy) return;busy=true;$('btnSimpan').textContent='Menyimpan...';
+  await kirim(editId?{action:'editBerita',id:editId,judul,teks,foto}:{action:'tambahBerita',id:'B'+Date.now(),tanggal:new Date().toLocaleDateString('id-ID'),judul,teks,foto});
+  setTimeout(()=>{busy=false;batalEdit();loadBerita()},1500);
+}
+async function hapusBerita(id){
+  if(busy||!confirm('Yakin hapus berita ini?')) return;busy=true;
+  berita=berita.filter(x=>x.id!==id);renderBerita();
+  await kirim({action:'hapusBerita',id});
+  setTimeout(()=>{busy=false;loadBerita()},1500);
+}
+
+function ubah(no,status){
+  if(!status) return;
+  const d=all.find(x=>x.no===no); if(d){d.status=status;render();}
+  kirim({action:'updateStatus',no,status}).then(done);
+}
+
+/* ===== Penanda order baru, muat ulang otomatis, unduh rekap ===== */
+let seen=null;
+try{const t=JSON.parse(localStorage.getItem('ev_seen')||'null');if(Array.isArray(t))seen=new Set(t);}catch(e){}
+function simpanSeen(){try{localStorage.setItem('ev_seen',JSON.stringify([...seen]));}catch(e){}}
+function isBaru(d){return !!seen&&!seen.has(d.no);}
+function tandaiDibaca(){all.forEach(d=>seen.add(d.no));simpanSeen();render();}
+function updBaru(){
+  if(seen===null){seen=new Set(all.map(d=>d.no));simpanSeen();} // pertama kali: semua dianggap sudah dibaca
+  const n=all.filter(isBaru).length,b=$('baruBar');
+  b.classList.toggle('hidden',!n);
+  b.innerHTML=n?'<span>🔔 '+n+' order baru</span><button onclick="tandaiDibaca()" class="underline font-bold">Tandai dibaca</button>':'';
+  document.title=(n?'('+n+') ':'')+'Era Visual Admin';
+  updLama();
+}
+// muat ulang tiap 60 detik, kecuali sedang mengetik atau ada form harga yang terbuka
+setInterval(()=>{
+  if(document.hidden||!KUNCI||$('app').classList.contains('hidden')||$('viewOrder').classList.contains('hidden'))return;
+  const a=document.activeElement;
+  if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+  if(document.querySelector('details[open]'))return;
+  loadData(true);
+},60000);
+function unduhRekap(){
+  const bln=$('bulan').value;if(!bln){alert('Pilih bulan dulu.');return;}
+  const ymOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  const rows=all.filter(x=>{const d=new Date(x.tgl);return !isNaN(d)&&ymOf(d)===bln}).sort((a,b)=>new Date(a.tgl)-new Date(b.tgl));
+  if(!rows.length){alert('Tidak ada order di bulan itu.');return;}
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  let tH=0,tT=0,tO=0;
+  const lines=rows.map(x=>{
+    const batal=is(x,'Dibatalkan'),h=num(x.harga),t=num(x.tip),o=num(x.omzet);
+    if(!batal){tH+=h;tT+=t;tO+=o;}
+    let w=String(x.wa).replace(/\D/g,'');if(w.startsWith('62'))w='0'+w.slice(2);else if(w&&!w.startsWith('0'))w='0'+w;
+    return [q(x.no),q(new Date(x.tgl).toLocaleDateString('id-ID')),q(x.nama),q(x.layanan),q(x.cabang),q(x.detail),'="'+w+'"',q(x.status),h,t,o].join(';');
+  });
+  const head=['No Order','Tanggal','Nama','Layanan','Cabang','Detail','WA','Status','Harga','Tip','Omzet'].map(q).join(';');
+  const total=[q('TOTAL (tanpa yang dibatalkan)'),'','','','','','','',tH,tT,tO].join(';');
+  const blob=new Blob(['\ufeff'+[head].concat(lines,[total]).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rekap-omzet-'+bln+'.csv';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+/* ===== Pesan WhatsApp siap kirim & penanda order menunggu lama ===== */
+const BATAS_JAM=24; // order berstatus Menunggu lebih lama dari ini ditandai
+const DANA='085348650816';
+const LINK_LACAK='https://eravisual17-ui.github.io/Era-Visual/lacak.html?no=';
+function waktuOrder(d){const m=String(d.ts||'').match(/(\d+)\/(\d+)\/(\d{4})\s+(\d+):(\d+)(?::(\d+))?/);return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+(m[6]||0)):new Date(d.tgl);}
+function isLama(d){if(!is(d,'Menunggu'))return false;const t=waktuOrder(d);return !isNaN(t)&&(Date.now()-t)/36e5>BATAS_JAM;}
+function updLama(){const n=all.filter(isLama).length,b=$('lamaBar');b.classList.toggle('hidden',!n);b.textContent=n?'⏳ '+n+' order menunggu lebih dari '+BATAS_JAM+' jam':'';
+  if(!$('viewRingkas').classList.contains('hidden'))renderRingkas();}
+function sapaan(){const h=parseInt(new Date().toLocaleString('en-US',{timeZone:'Asia/Makassar',hour:'numeric',hour12:false}),10)%24;return h>=4&&h<11?'pagi':h>=11&&h<15?'siang':h>=15&&h<18?'sore':'malam';}
+function tombolWA(d){
+  if(!wa(d.wa)||is(d,'Dibatalkan'))return '';
+  const j=is(d,'Selesai')?'selesai':'konfirmasi';
+  return '<button onclick="kirimPesanWA(\''+esc(d.no)+'\',\''+j+'\')" class="w-full mt-3 bg-[#25D366] text-white text-[12px] font-bold p-2.5 rounded-xl">💬 Kirim '+(j==='selesai'?'pesan selesai':'konfirmasi')+' lewat WhatsApp</button>';
+}
+function kirimPesanWA(no,j){
+  const d=all.find(x=>x.no===no);if(!d)return;
+  const lay=String(d.layanan||'').replace(/^./,c=>c.toUpperCase());
+  let t;
+  if(j==='konfirmasi'){
+    t='Selamat '+sapaan()+' kak '+d.nama+'. Pesanan kakak, '+lay+', dengan nomor order '+d.no+' telah kami konfirmasi dan akan segera kami kerjakan. Status pesanan dapat dicek di '+LINK_LACAK+encodeURIComponent(d.no)+'. Terima kasih, Era Visual.';
+  }else{
+    t='Selamat '+sapaan()+', Kak '+d.nama+'. Pesanan Kakak ('+lay+') dengan nomor order '+d.no+' sudah selesai dikerjakan.';
+    const total=num(d.omzet)||(num(d.harga)+num(d.tip));
+    if(total>0)t+=' Total biaya: '+rp(total)+'. Pembayaran dapat dilakukan melalui DANA '+DANA+(/online/i.test(d.cabang)?'.':' atau tunai (lokal).');
+    t+=' Jika ada yang ingin ditanyakan, silakan balas pesan ini. Terima kasih telah mempercayakan pesanan kepada Era Visual.';
+  }
+  window.open('https://wa.me/'+wa(d.wa)+'?text='+encodeURIComponent(t),'_blank');
+}
+/* ===== Nota digital & Ringkasan ===== */
+function tombolNota(d){return '<button onclick="bukaNota(\''+esc(d.no)+'\')" class="w-full mt-2 bg-white border border-blue-100 text-[#0a7bf2] text-[12px] font-bold p-2.5 rounded-xl">🧾 Nota</button>';}
+function dataNota(d){
+  const harga=num(d.harga),tip=num(d.tip),total=num(d.omzet)||(harga+tip),online=/online/i.test(d.cabang);
+  return {harga,tip,total,bayar:'DANA '+DANA+' (a.n. Ewaldus Sangga)'+(online?'':' atau tunai (lokal)')};
+}
+function bukaNota(no){
+  const d=all.find(x=>x.no===no);if(!d)return;
+  const n=dataNota(d),lay=String(d.layanan||'').replace(/^./,c=>c.toUpperCase());
+  const baris=(k,v,tebal)=>'<div class="flex justify-between gap-3 py-1.5 text-[13px] '+(tebal?'font-bold border-t border-gray-300 mt-1 pt-2.5 text-[15px]':'')+'"><span>'+k+'</span><span>'+v+'</span></div>';
+  $('notaIsi').innerHTML=
+    '<div class="text-center"><img src="logo.jpg" alt="Era Visual" class="w-16 h-16 object-contain mx-auto"><p class="font-bold text-[18px] tracking-widest text-[#0a7bf2] mt-1">ERA VISUAL</p><p class="text-[11px] text-gray-500">Cabang Ende · Owner Ewaldus Sangga</p><p class="text-[11px] text-gray-500">WA 0853-4865-0816 · IG @eravisual1211</p></div>'+
+    '<div class="border-t border-dashed border-gray-300 my-4"></div>'+
+    '<p class="font-bold text-[13px] tracking-widest text-center mb-3">NOTA PESANAN</p>'+
+    '<div class="text-[13px] space-y-1"><div class="flex justify-between gap-3"><span class="text-gray-500">No. Order</span><b>'+esc(d.no)+'</b></div><div class="flex justify-between gap-3"><span class="text-gray-500">Tanggal</span><span>'+esc(fmt(d.tgl))+'</span></div><div class="flex justify-between gap-3"><span class="text-gray-500">Pelanggan</span><span class="text-right">'+esc(d.nama)+'</span></div><div class="flex justify-between gap-3"><span class="text-gray-500">Layanan</span><span class="text-right">'+esc(lay)+'</span></div>'+(d.detail?'<div class="flex justify-between gap-3"><span class="text-gray-500">Keterangan</span><span class="text-right break-words max-w-[60%]">'+esc(d.detail)+'</span></div>':'')+'</div>'+
+    '<div class="border-t border-dashed border-gray-300 my-4"></div>'+
+    (n.total>0?baris('Harga',rp(n.harga))+(n.tip>0?baris('Tip',rp(n.tip)):'')+baris('TOTAL',rp(n.total),true)+'<p class="text-[12px] text-gray-600 mt-3 leading-5">Pembayaran: '+esc(n.bayar)+'</p>':'<p class="text-[13px] text-gray-600 text-center">Harga belum ditentukan.</p>')+
+    '<p class="text-[11px] text-gray-500 text-center mt-5 leading-5">Terima kasih telah mempercayakan pesanan kepada Era Visual.<br>Cek status pesanan: '+esc(LINK_LACAK.replace('?no=',''))+'</p>';
+  $('notaBox').dataset.no=no;$('notaBox').classList.remove('hidden');
+}
+function tutupNota(){$('notaBox').classList.add('hidden');}
+function notaWA(){
+  const d=all.find(x=>x.no===$('notaBox').dataset.no);if(!d)return;
+  const n=dataNota(d),lay=String(d.layanan||'').replace(/^./,c=>c.toUpperCase());
+  let t='*NOTA ERA VISUAL*\nNo. Order: '+d.no+'\nPelanggan: '+d.nama+'\nLayanan: '+lay;
+  if(n.total>0)t+='\nTotal: '+rp(n.total)+'\nPembayaran: '+n.bayar;
+  t+='\n\nTerima kasih telah mempercayakan pesanan kepada Era Visual.';
+  window.open('https://wa.me/'+wa(d.wa)+'?text='+encodeURIComponent(t),'_blank');
+}
+const angkaSingkat=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+'jt':n>=1e3?Math.round(n/1e3)+'rb':String(n);
+function renderRingkas(){
+  const now=new Date(),ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  const bln=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);bln.push({k:ym(d),label:d.toLocaleDateString('id-ID',{month:'short'}),om:0,n:0});}
+  const lay={};
+  all.filter(x=>!is(x,'Dibatalkan')).forEach(x=>{
+    const d=new Date(x.tgl);if(isNaN(d))return;
+    const b=bln.find(m=>m.k===ym(d));if(!b)return;
+    const o=num(x.omzet);b.om+=o;b.n++;
+    const k=String(x.layanan||'Lainnya').toLowerCase();
+    const L=lay[k]||(lay[k]={nama:k.replace(/^./,c=>c.toUpperCase()),n:0,om:0});L.n++;L.om+=o;
+  });
+  const max=Math.max(1,...bln.map(m=>m.om));
+  $('rkTotal').textContent='Total 6 bulan: '+rp(bln.reduce((a,m)=>a+m.om,0));
+  $('rkGrafik').innerHTML='<div class="flex items-end gap-2 h-40">'+bln.map((m,i)=>'<div class="flex-1 flex flex-col items-center justify-end h-full"><span class="text-[10px] text-gray-500 mb-1">'+(m.om?angkaSingkat(m.om):'')+'</span><div class="w-full rounded-t-lg '+(i===5?'bg-[#0a7bf2]':'bg-blue-200')+'" style="height:'+Math.max(2,Math.round(m.om/max*80))+'%"></div></div>').join('')+'</div><div class="flex gap-2 mt-2">'+bln.map(m=>'<div class="flex-1 text-center text-[11px] text-gray-500">'+esc(m.label)+'<br><span class="text-[10px] text-gray-400">'+m.n+' order</span></div>').join('')+'</div>';
+  const arr=Object.values(lay).sort((a,b)=>b.n-a.n),maxN=Math.max(1,...arr.map(l=>l.n));
+  $('rkLayanan').innerHTML=arr.length?arr.map(l=>'<div><div class="flex justify-between gap-2 text-[13px]"><b>'+esc(l.nama)+'</b><span class="text-gray-500">'+l.n+' order · '+rp(l.om)+'</span></div><div class="h-2.5 bg-blue-50 rounded-full mt-1.5"><div class="h-2.5 rounded-full bg-[#0a7bf2]" style="width:'+Math.round(l.n/maxN*100)+'%"></div></div></div>').join(''):'<p class="text-sm text-gray-400">Belum ada data.</p>';
+}
+/* ===== Status Kantor dan Status Owner (dipisah) ===== */
+const KANTOR_LABEL={otomatis:'Otomatis',buka:'Buka (paksa)',tutup:'Tutup sementara',libur:'Libur'};
+const KANTOR_KET={otomatis:'Mengikuti jam 08.00 - 21.00 WITA dan kalender libur.',buka:'Selalu buka, termasuk di luar jam dan di tanggal merah.',tutup:'Form pesan ditutup sementara, tidak mengikuti jam.',libur:'Libur penuh, form pesan ditutup.'};
+const OWNER_LABEL={otomatis:'Otomatis',editor:'Meja Editor',listrik:'Servis Kelistrikan',mekanik:'Ruang Mekanik',order:'Laporan & Order',telepon:'Menerima telepon',meja:'Meja sendiri',istirahat:'Istirahat',santai:'Santai',survei:'Survei',luar:'Sedang di luar',antar:'Antar barang'};
+const OWNER_GRUP=[['',['otomatis']],['Di dalam kantor',['editor','listrik','mekanik','order','telepon','meja']],['Istirahat',['istirahat','santai']],['Di luar kantor',['survei','luar','antar']]];
+const OWNER_KELUAR=['survei','luar','antar'];
+let kantorNow='otomatis',kantorAlasan='',ownerNow='otomatis',ownerCatatan='';
+const lamaKeOwner=s=>s==='keluar'?'luar':(OWNER_LABEL[s]?s:'otomatis');
+const btnPilih=(aktif,label,klik)=>'<button onclick="'+klik+'" class="'+(aktif?'bg-[#0a7bf2] text-white border-[#0a7bf2]':'bg-white text-[#0a192f]')+' border rounded-xl p-2.5 text-[12px] font-bold">'+label+'</button>';
+function renderKantorAdm(){
+  $('kStatusTeks').textContent=(KANTOR_LABEL[kantorNow]||kantorNow)+(kantorAlasan?' (libur hari ini)':'');
+  $('kantorTombol').innerHTML=Object.keys(KANTOR_LABEL).map(k=>btnPilih(k===kantorNow,KANTOR_LABEL[k],"setModeKantor('"+k+"')")).join('');
+  $('kKet').textContent=KANTOR_KET[kantorNow]||'';
+  const ko=$('kOto');ko.textContent=kantorAlasan?'🗓️ Hari ini libur otomatis: '+kantorAlasan+'. Pilih Buka (paksa) kalau kantor tetap buka.':'';ko.classList.toggle('hidden',!kantorAlasan);
+  $('oStatusTeks').textContent=OWNER_LABEL[ownerNow]||ownerNow;
+  $('ownerTombol').innerHTML=OWNER_GRUP.map(g=>(g[0]?'<p class="text-[11px] font-bold text-gray-400 mt-3 mb-2">'+g[0]+'</p>':'')+'<div class="grid grid-cols-2 gap-2'+(g[0]?'':' mt-3')+'">'+g[1].map(k=>btnPilih(k===ownerNow,OWNER_LABEL[k],"setOwner('"+k+"')")).join('')+'</div>').join('');
+  const kel=OWNER_KELUAR.includes(ownerNow);$('ownerKeluar').classList.toggle('hidden',!kel);
+  if(kel&&document.activeElement!==$('oCatatan'))$('oCatatan').value=ownerCatatan;
+}
+function muatKantor(){fetch(API+'?aksi=kantor').then(r=>r.json()).then(j=>{if(j&&j.ok){
+  kantorNow=j.kantorAtur||(j.statusAtur==='libur'?'libur':'otomatis');
+  ownerNow=j.ownerAtur||lamaKeOwner(j.statusAtur);
+  ownerCatatan=typeof j.catatan==='string'?j.catatan:'';
+  kantorAlasan=(kantorNow==='otomatis'&&(j.kantor?j.kantor==='libur':j.status==='libur'))?(j.alasan||'Libur'):'';
+  if(j.jam){$('jamTeks').textContent=fmtJam(j.jam);if(document.activeElement!==$('jamBuka')&&document.activeElement!==$('jamTutup')){$('jamBuka').value=j.jam.buka;$('jamTutup').value=j.jam.tutup;}}
+  renderKantorAdm();}}).catch(()=>{});}
+const fmtJam=j=>j.buka.replace(':','.')+' - '+j.tutup.replace(':','.')+' WITA';
+async function simpanJam(){
+  const b=$('jamBuka').value,t=$('jamTutup').value;
+  if(!b||!t)return alert('Isi jam buka dan jam tutup.');
+  if(b>=t)return alert('Jam tutup harus setelah jam buka.');
+  const j=await kirim({action:'setJam',buka:b,tutup:t});
+  if(j.ok===true){muatKantor();alert('Jam buka tersimpan: '+fmtJam({buka:b,tutup:t}));}
+  else alert('Gagal menyimpan: '+(j.error||'tidak bisa terhubung ke server'));
+}
+async function setModeKantor(m){
+  const lama=kantorNow;kantorNow=m;kantorAlasan='';renderKantorAdm();
+  const j=await kirim({action:'setStatusKantor',mode:m});
+  if(j.ok!==true){kantorNow=lama;renderKantorAdm();alert('Gagal mengubah status kantor: '+(j.error||'tidak bisa terhubung'));}
+  else muatKantor();
+}
+async function setOwner(st,catatan,menit){
+  const lama=ownerNow;ownerNow=st;if(!OWNER_KELUAR.includes(st))ownerCatatan='';renderKantorAdm();
+  const j=await kirim({action:'setStatusOwner',status:st,catatan:catatan||'',menit:menit||0});
+  if(j.ok!==true){ownerNow=lama;renderKantorAdm();alert('Gagal mengubah status owner: '+(j.error||'tidak bisa terhubung'));}
+}
+async function simpanKeluar(){
+  const c=$('oCatatan').value.trim(),m=Number($('oMenit').value)||0;
+  ownerCatatan=c;await setOwner(ownerNow,c,m);alert('Tersimpan.');
+}
+renderKantorAdm();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('admin-sw.js').catch(()=>{});
+/* ===== Tombol Install Aplikasi Admin ===== */
+let _pwaEvt=null;
+const _sudahInstall=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const _isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(_sudahInstall){const b=document.getElementById('btnInstall');if(b)b.classList.add('hidden');}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_pwaEvt=e;});
+window.addEventListener('appinstalled',()=>{_pwaEvt=null;const b=document.getElementById('btnInstall');if(b)b.classList.add('hidden');});
+function _panduanInstall(){
+  if(document.getElementById('instPanduan'))return;
+  const langkah=_isIOS
+    ?'<li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di Safari</li><li>Pilih <b>Tambahkan ke Layar Utama</b></li><li>Ketuk <b>Tambah</b></li>'
+    :'<li>Ketuk <b>menu browser</b> (titik tiga atau ikon menu Opera)</li><li>Pilih <b>Install aplikasi</b>, <b>Tambahkan ke layar utama</b>, atau di Opera: <b>Layar utama</b> / <b>Tambah ke</b> lalu <b>Layar utama</b></li><li>Ketuk <b>Tambah</b> atau <b>Install</b></li>';
+  const d=document.createElement('div');d.id='instPanduan';
+  d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,25,47,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:#fff;max-width:340px;width:100%;border-radius:20px;padding:20px"><p style="font-weight:700;font-size:15px;margin:0 0 10px">📲 Install Aplikasi Admin</p><ol style="font-size:13px;line-height:1.7;padding-left:18px;margin:0 0 14px">'+langkah+'</ol><p style="font-size:11px;color:#6b7280;margin:0 0 14px">Kalau sudah terinstal, buka dari ikon di layar utama.</p><button id="instTutup" style="width:100%;background:#0a7bf2;color:#fff;font-weight:700;padding:10px;border-radius:12px;border:0">Mengerti</button></div>';
+  document.body.appendChild(d);
+  document.getElementById('instTutup').onclick=()=>d.remove();
+  d.onclick=e=>{if(e.target===d)d.remove();};
+}
+function installAdmin(){
+  if(!_pwaEvt){_panduanInstall();return;}
+  let selesai=false;const t=setTimeout(()=>{if(!selesai)_panduanInstall();},2500); // dialog tidak muncul = tampilkan panduan manual
+  try{_pwaEvt.prompt();_pwaEvt.userChoice.then(c=>{selesai=true;clearTimeout(t);_pwaEvt=null;if(c&&c.outcome==='accepted'){const b=document.getElementById('btnInstall');if(b)b.classList.add('hidden');}}).catch(()=>{selesai=true;clearTimeout(t);_panduanInstall();});}
+  catch(e){clearTimeout(t);_pwaEvt=null;_panduanInstall();}
+}
+/* ===== Kalender & libur otomatis ===== */
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HR=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const pad2=n=>String(n).padStart(2,'0');
+const ymdOf=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const tglDari=y=>new Date(+y.slice(0,4),+y.slice(5,7)-1,+y.slice(8,10));
+const tglPanjang=y=>tglDari(y).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const hariIniWITA=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Makassar'});
+let kalBln=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),1)})(),kalData={},kalSet={nasional:true,cuti:true,mingguan:[]},kalOvr={},kalHariIni=null,kalPilih=null,kalSibuk=false;
+function terapkanPaket(j){kalData[j.tahun]=j.hari||{};kalSet=j.set||kalSet;kalOvr=j.ovr||{};kalHariIni=j.hariIni||null;}
+async function ambilKal(t){const j=await kirim({action:'kalender',tahun:t});if(j&&j.ok===true){terapkanPaket(j);return true;}return false;}
+async function muatKal(){
+  const t=kalBln.getFullYear();
+  if(kalData[t]===undefined)$('kalBanner').textContent='Memuat kalender...';
+  const ok=await ambilKal(t);
+  if(!ok&&kalData[t]===undefined){$('kalBanner').innerHTML='<span class="text-red-600">Gagal memuat kalender. Pastikan Apps Script sudah diperbarui, lalu coba lagi.</span>';return;}
+  renderKal();
+  if(kalData[t+1]===undefined)ambilKal(t+1).then(()=>renderKal());
+}
+// Status satu tanggal (sama dengan perhitungan di server)
+function infoHari(y){
+  const o=kalOvr[y];
+  if(o&&o.s==='buka')return{libur:false,jenis:'buka',alasan:'Tetap buka'};
+  if(o&&o.s==='libur')return{libur:true,jenis:'khusus',alasan:o.ket||'Libur khusus'};
+  if(kalSet.mingguan.includes(tglDari(y).getDay()))return{libur:true,jenis:'mingguan',alasan:'Libur mingguan'};
+  const t=(kalData[+y.slice(0,4)]||{})[y];
+  if(t){const cuti=/cuti bersama/i.test(t);return{libur:cuti?kalSet.cuti:kalSet.nasional,jenis:cuti?'cuti':'nasional',alasan:t,merah:true};}
+  return{libur:false,jenis:'',alasan:''};
+}
+function renderKal(){
+  const hi=hariIniWITA(),inf=infoHari(hi),y0=kalBln.getFullYear(),m0=kalBln.getMonth();
+  $('kalJudul').textContent=BLN[m0]+' '+y0;
+  const sudahAda=kalData[y0]!==undefined,adaData=sudahAda&&Object.keys(kalData[y0]).length>0,kp=$('kalPeringatan');
+  kp.textContent=(sudahAda&&!adaData)?'⚠️ Daftar tanggal merah tahun '+y0+' belum tersedia, jadi libur nasional tahun ini belum terdeteksi otomatis. Tandai libur khusus secara manual, atau minta pembaruan daftar.':'';kp.classList.toggle('hidden',!(sudahAda&&!adaData));
+  const b=$('kalBanner');
+  b.className='rounded-2xl border p-4 mb-4 text-[13px] font-semibold '+(inf.libur?'bg-red-50 border-red-200 text-red-700':'bg-green-50 border-green-200 text-green-700');
+  b.textContent=inf.libur?'🗓️ Hari ini libur: '+inf.alasan+'. '+(kantorNow==='otomatis'?'Kantor tampil LIBUR di situs.':'Status kantor kamu atur '+(KANTOR_LABEL[kantorNow]||kantorNow)+', jadi tidak ikut libur otomatis.'):'✅ Hari ini hari kerja biasa.';
+  const cnt={};all.forEach(x=>{const d=new Date(x.tgl);if(!isNaN(d)){const k=ymdOf(d);cnt[k]=(cnt[k]||0)+1;}});
+  const awal=new Date(y0,m0,1).getDay(),jml=new Date(y0,m0+1,0).getDate();
+  let h='';for(let i=0;i<awal;i++)h+='<span></span>';
+  for(let d=1;d<=jml;d++){
+    const y=y0+'-'+pad2(m0+1)+'-'+pad2(d),f=infoHari(y),dow=new Date(y0,m0,d).getDay();
+    let c='bg-white text-[#0a192f] border-gray-200';
+    if(f.jenis==='buka')c='bg-green-50 text-green-700 border-green-300';
+    else if(f.libur&&f.jenis==='khusus')c='bg-purple-50 text-purple-700 border-purple-200';
+    else if(f.libur&&f.jenis==='cuti')c='bg-orange-50 text-orange-600 border-orange-200';
+    else if(f.libur&&f.jenis==='nasional')c='bg-red-50 text-red-600 border-red-200';
+    else if(f.libur)c='bg-red-50 text-red-400 border-red-100';
+    else if(f.merah)c='bg-white text-red-300 border-red-100';
+    else if(dow===0)c='bg-white text-red-500 border-gray-200';
+    if(y===kalPilih)c='bg-[#0a7bf2] text-white border-[#0a7bf2]';
+    const ring=y===hi?' ring-2 ring-[#0a7bf2] ring-offset-1':'';
+    h+='<button onclick="kalPilihHari(\''+y+'\')" aria-label="'+esc(tglPanjang(y))+'" class="h-12 rounded-xl border text-[13px] font-bold leading-tight '+c+ring+'">'+d+(cnt[y]?'<span class="block text-[9px] font-normal">'+cnt[y]+' order</span>':'')+'</button>';
+  }
+  $('kalGrid').innerHTML=h;
+  // detail tanggal terpilih
+  const dt=$('kalDetail');
+  if(kalPilih){
+    const f=infoHari(kalPilih),btn='w-full mt-3 rounded-xl p-3 text-[12px] font-bold ';
+    let s='<p class="text-[12px] text-gray-400">'+esc(tglPanjang(kalPilih))+'</p><p class="font-bold text-[14px] mt-1">'+(f.libur?'🔴 Libur':'🟢 Buka')+(f.alasan?': '+esc(f.alasan):'')+'</p>';
+    if(f.merah&&!f.libur)s+='<p class="text-[11px] text-gray-400 mt-1">Tanggal merah ini tidak diikuti (lihat pengaturan di bawah).</p>';
+    if(f.libur&&(f.jenis==='nasional'||f.jenis==='cuti'||f.jenis==='mingguan'))s+='<button onclick="kalAksi(\''+kalPilih+'\',\'buka\')" class="'+btn+'bg-green-600 text-white">Tetap buka di tanggal ini</button>';
+    else if(f.jenis==='khusus')s+='<button onclick="kalAksi(\''+kalPilih+'\',\'hapus\')" class="'+btn+'bg-white border text-red-600">Hapus libur khusus</button>';
+    else if(f.jenis==='buka')s+='<button onclick="kalAksi(\''+kalPilih+'\',\'hapus\')" class="'+btn+'bg-white border text-[#0a192f]">Kembalikan ke kalender</button>';
+    if(!f.libur)s+='<input id="kalKet" maxlength="60" placeholder="Keterangan (misalnya: acara keluarga)" class="w-full bg-[#f6faff] border p-3 rounded-xl mt-3 text-sm"><button onclick="kalAksi(\''+kalPilih+'\',\'libur\')" class="'+btn+'!mt-2 bg-[#0a7bf2] text-white">Tandai libur</button>';
+    dt.innerHTML=s;dt.classList.remove('hidden');
+  }else dt.classList.add('hidden');
+  // libur mendatang (6 berikutnya)
+  const akan=[],t0=tglDari(hi);
+  for(let i=0;i<400&&akan.length<6;i++){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i),y=ymdOf(d),f=infoHari(y);if(f.libur&&f.jenis!=='mingguan')akan.push({y,f,i});}
+  $('kalAkan').innerHTML=akan.length?akan.map(x=>'<button onclick="kalLompat(\''+x.y+'\')" class="w-full flex justify-between gap-3 text-left bg-[#f6faff] border rounded-xl p-3 text-[12px]"><span><b>'+esc(x.f.alasan)+'</b><br><span class="text-gray-400">'+esc(tglPanjang(x.y))+'</span></span><span class="text-gray-400 whitespace-nowrap">'+(x.i===0?'hari ini':x.i+' hari lagi')+'</span></button>').join(''):'<p class="text-[12px] text-gray-400">Belum ada libur tercatat dalam waktu dekat.</p>';
+  // pengaturan
+  $('kNas').checked=!!kalSet.nasional;$('kCuti').checked=!!kalSet.cuti;
+  $('kMing').innerHTML=HR.map((n,i)=>'<button onclick="kalMing('+i+')" class="px-4 py-2 rounded-full border text-[12px] font-bold '+(kalSet.mingguan.includes(i)?'bg-red-500 text-white border-red-500':'bg-white text-[#0a192f]')+'">'+n+'</button>').join('');
+}
+function kalGeser(n){kalBln=new Date(kalBln.getFullYear(),kalBln.getMonth()+n,1);const t=kalBln.getFullYear();if(kalData[t])renderKal();else muatKal();}
+function kalKeHariIni(){const y=hariIniWITA();kalBln=new Date(+y.slice(0,4),+y.slice(5,7)-1,1);kalPilih=y;if(kalData[kalBln.getFullYear()])renderKal();else muatKal();}
+function kalPilihHari(y){kalPilih=kalPilih===y?null:y;renderKal();}
+function kalLompat(y){kalBln=new Date(+y.slice(0,4),+y.slice(5,7)-1,1);kalPilih=y;if(kalData[kalBln.getFullYear()])renderKal();else muatKal();scrollTo(0,0);}
+async function kalAksi(y,s){
+  if(kalSibuk)return;kalSibuk=true;
+  const ket=$('kalKet')?$('kalKet').value.trim():'';
+  const j=await kirim({action:'kalOvr',tgl:y,s,ket});
+  kalSibuk=false;
+  if(j&&j.ok===true){terapkanPaket(j);renderKal();muatKantor();}
+  else alert('Gagal menyimpan: '+((j&&j.error)||'tidak bisa terhubung ke server'));
+}
+async function kalSimpanSet(){
+  if(kalSibuk)return;kalSibuk=true;
+  const j=await kirim({action:'kalSimpan',nasional:$('kNas').checked,cuti:$('kCuti').checked,mingguan:kalSet.mingguan,tahun:kalBln.getFullYear()});
+  kalSibuk=false;
+  if(j&&j.ok===true){terapkanPaket(j);renderKal();muatKantor();}
+  else{alert('Gagal menyimpan: '+((j&&j.error)||'tidak bisa terhubung ke server'));renderKal();}
+}
+function kalMing(i){const a=kalSet.mingguan;kalSet.mingguan=a.includes(i)?a.filter(x=>x!==i):a.concat(i);kalSimpanSet();}
+if(KUNCI)masuk();
+</script></body></html>
