@@ -147,6 +147,7 @@ select.isian{appearance:none;-webkit-appearance:none;background:#fff url("data:i
           </select>
           <select id="cabang" aria-label="Cabang" class="isian">
             <option value="Ende">Cabang Ende</option>
+            <option value="Batam">Cabang Batam (Bengkong)</option>
             <option value="Sistem Online">Sistem Online</option>
           </select>
         </div>
@@ -222,13 +223,20 @@ function cekJamBuka(){
 }
 setInterval(cekJamBuka,1000);cekJamBuka();
 // Status Kantor dari admin: kalau Libur, form ikut ditutup (dicek ulang tiap 60 detik)
-function muatStatusKantor(){fetch(SHEET_URL+'?aksi=kantor').then(r=>r.json()).then(j=>{if(j&&j.ok){kantorLibur=j.kantor?j.kantor==='libur':(j.status==='libur');kantorTutup=j.kantor==='tutup';kantorPaksa=j.kantorAtur==='buka';if(j.jam){MENIT_BUKA=keMenit(j.jam.buka);MENIT_TUTUP=keMenit(j.jam.tutup);}if(j.sekarang)SELISIH=j.sekarang-Date.now();isiJamTeks();cekJamBuka();}}).catch(()=>{});}
+function muatStatusKantor(){fetch(SHEET_URL+'?aksi=kantor').then(r=>r.json()).then(j=>{if(j&&j.ok){terapkanCabang(j.cabang);kantorLibur=j.kantor?j.kantor==='libur':(j.status==='libur');kantorTutup=j.kantor==='tutup';kantorPaksa=j.kantorAtur==='buka';if(j.jam){MENIT_BUKA=keMenit(j.jam.buka);MENIT_TUTUP=keMenit(j.jam.tutup);}if(j.sekarang)SELISIH=j.sekarang-Date.now();isiJamTeks();cekJamBuka();}}).catch(()=>{});}
+let CAB={ende:true,batam:true};
+const cabangFisik=()=>CAB.ende?'Ende':CAB.batam?'Batam':'';
+function terapkanCabang(c){
+  if(!c)return;CAB=c;const s=document.getElementById('cabang');
+  [['Ende','ende','Cabang Ende'],['Batam','batam','Cabang Batam (Bengkong)']].forEach(a=>{const o=[...s.options].find(x=>x.value===a[0]);if(o){o.disabled=!c[a[1]];o.textContent=a[2]+(c[a[1]]?'':' (tidak aktif)')}});
+  const p=s.options[s.selectedIndex];if(p&&p.disabled)s.value=cabangFisik()||'Sistem Online';
+}
 muatStatusKantor();setInterval(muatStatusKantor,60000);
 
 function ubahLayanan(){
   const v=document.getElementById('layanan').value,info=document.getElementById('info-layanan'),cab=document.getElementById('cabang');
   if(INFO[v]){info.textContent=INFO[v];info.classList.remove('hidden');}else info.classList.add('hidden');
-  if(v==='electrical'||v==='mechanical')cab.value='Ende';
+  if(v==='electrical'||v==='mechanical'){const ok=(cab.value==='Ende'&&CAB.ende)||(cab.value==='Batam'&&CAB.batam);if(!ok&&cabangFisik())cab.value=cabangFisik();}
   if(v==='editor')cab.value='Sistem Online';
 }
 function tampilError(m){const e=document.getElementById('pesan-error');if(m){e.textContent=m;e.classList.remove('hidden');}else e.classList.add('hidden');}
@@ -249,7 +257,8 @@ function kirimWA(){
   const waNorm=rapikanWA(document.getElementById('wauser').value);
   if(!nama||!layanan){tampilError('Nama dan Layanan wajib diisi ya kak.');return;}
   if(!waNorm){tampilError('Nomor WA belum benar. Contoh: 0853xxxxxxx');return;}
-  if(layanan!=='editor'&&cabang==='Sistem Online'){tampilError('Electrical dan Mechanical dikerjakan langsung di area Ende & Wolotopo. Pilih "Cabang Ende".');return;}
+  if(layanan!=='editor'&&cabang==='Sistem Online'){tampilError(cabangFisik()?'Electrical dan Mechanical dikerjakan langsung di lokasi cabang. Pilih Cabang Ende atau Cabang Batam.':'Saat ini semua cabang sedang tidak aktif. Layanan Editor tetap bisa lewat Sistem Online.');return;}
+  if((cabang==='Ende'&&!CAB.ende)||(cabang==='Batam'&&!CAB.batam)){tampilError('Cabang '+cabang+' sedang tidak aktif. Pilih cabang lain.');return;}
 
   const tgl=w.getFullYear()+'-'+p2(w.getMonth()+1)+'-'+p2(w.getDate());
   const kodeTgl=p2(w.getDate())+p2(w.getMonth()+1)+String(w.getFullYear()).slice(-2);

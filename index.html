@@ -237,7 +237,7 @@ details[open] .sum .pn{transform:rotate(90deg)}
           <a class="tb satu" href="pesan.html">Pesan sekarang</a>
           <a class="tb dua" href="https://wa.me/6285348650816?text=Halo%20Era%20Visual%20Ende%2C%20saya%20mau%20konsultasi%20dulu..." target="_blank" rel="noopener noreferrer">Konsultasi</a>
         </div>
-        <span class="pil">Cabang Ende, NTT</span>
+        <span class="pil" id="pil-cabang">Cabang Ende & Batam</span>
       </div>
       <div class="gambar">
         <svg class="ik a" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="13" stroke-width="6" stroke-dasharray="5 4.6"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="3"/></svg>
@@ -291,7 +291,8 @@ details[open] .sum .pn{transform:rotate(90deg)}
           <a href="https://wa.me/6285348650816?text=Halo%20Era%20Visual%20Ende%2C%20saya%20mau%20tanya%20jasa..." target="_blank" rel="noopener noreferrer"><i>💬</i><span><b>WhatsApp</b><span>0853-4865-0816</span></span></a>
           <a href="https://instagram.com/eravisual1211" target="_blank" rel="noopener noreferrer"><i>📷</i><span><b>Instagram</b><span>@eravisual1211</span></span></a>
           <a href="mailto:eravisual17@gmail.com"><i>✉️</i><span><b>Email</b><span>eravisual17@gmail.com</span></span></a>
-          <div><i>📍</i><span>Desa Wolotopo, Kec. Ndona, Kab. Ende, NTT</span></div>
+          <div id="alamat-ende"><i>📍</i><span>Cabang Ende: Desa Wolotopo, Kec. Ndona, Kab. Ende, NTT</span></div>
+          <div id="alamat-batam"><i>📍</i><span>Cabang Batam: Kec. Bengkong, Kota Batam, Kepulauan Riau</span></div>
         </section>
       </div>
     </div>
@@ -354,7 +355,7 @@ function jawabInti(teks){
   if(has(t,['lama','estimasi','durasi','selesai','berapa hari','cepat']))
     return{text:'Lama pengerjaan tergantung jenis pekerjaan dan antrean saat itu. Setelah pesanan masuk, admin akan kasih kabar perkiraan waktunya ya kak.',link:LINK_PESAN};
   if(has(t,['lokasi','alamat','dimana','di mana','maps','map','datang','kantor','area','jangkau','layani','luar kota','antar','jemput','ke rumah','wolotopo','ndona']))
-    return{text:'📍 '+CS.alamat+'.\n\nArea layanan: kota Ende dan Wolotopo. Warga Wolotopo boleh datang langsung ke rumah, tapi sebaiknya kabari dulu lewat WhatsApp supaya pasti ada di tempat. Di luar area itu belum kami layani.',link:linkAdmin('Halo admin, saya mau tanya soal lokasi dan area layanan.')};
+    return{text:'📍 '+window.infoCabang().alamat+'\n\n'+window.infoCabang().area,link:linkAdmin('Halo admin, saya mau tanya soal lokasi dan area layanan.')};
   if(has(t,['harga','biaya','tarif','berapa','murah','budget','daftar harga'])){
     if(svc)return R[svc];
     return{text:'Ringkasan harga Era Visual 2026:\n📝 Editor: CV ATS Rp15.000, CV Modern Rp20.000, Surat Lamaran Rp10.000, Logo Rp25.000, Kartu Nama Rp15.000, Banner Rp25.000, Poster Rp20.000.\n⚡ Electrical & 🔧 Mechanical: harga menyesuaikan jenis pekerjaan, pemasangan listrik lewat survei dulu.\n\nKetik "Editor", "Electrical", atau "Mechanical" untuk daftar lengkap.',link:LINK_PESAN};}
@@ -442,8 +443,17 @@ const TESTIMONI=[];
 (function(){
   const el=document.getElementById('kantorStatus');
   const T={istirahat:'Owner sedang istirahat.',editor:'Owner sedang bekerja di Meja Editor.',listrik:'Owner sedang bekerja di Servis Kelistrikan.',mekanik:'Owner sedang bekerja di Ruang Mekanik.',meja:'Owner sedang di meja sendiri.',order:'Owner sedang mengecek laporan dan order.',telepon:'Owner sedang menerima telepon.',santai:'Owner sedang santai.',survei:'Owner sedang survei ke lokasi pelanggan',luar:'Owner sedang di luar kantor',antar:'Owner sedang mengantar barang ke pelanggan'};
+  window.CAB={ende:true,batam:true};
+  window.infoCabang=function(){const c=window.CAB,a=[],r=[];
+    if(c.ende){a.push('Cabang Ende: '+CS.alamat);r.push('Area Ende: kota Ende dan Wolotopo. Warga Wolotopo boleh datang langsung ke rumah, tapi sebaiknya kabari dulu lewat WhatsApp supaya pasti ada di tempat.')}
+    if(c.batam){a.push('Cabang Batam: Kec. Bengkong, Kota Batam, Kepulauan Riau');r.push('Cabang Batam: kabari dulu lewat WhatsApp sebelum datang.')}
+    return a.length?{alamat:a.join('\n'),area:r.join(' ')+' Di luar area itu belum kami layani.'}:{alamat:'Saat ini cabang fisik sedang tidak aktif',area:'Layanan Editor tetap bisa lewat Sistem Online.'}};
+  window.terapkanCabang=function(c){window.CAB=c;const e=document.getElementById('alamat-ende'),b=document.getElementById('alamat-batam'),p=document.getElementById('pil-cabang');
+    if(e)e.style.display=c.ende?'':'none';if(b)b.style.display=c.batam?'':'none';
+    if(p)p.textContent=c.ende&&c.batam?'Cabang Ende & Batam':c.batam?'Cabang Batam, Kepri':c.ende?'Cabang Ende, NTT':'Layanan online'};
   fetch('https://script.google.com/macros/s/AKfycbx_YIQAUUm7MsxMNWijk5Rg9rdfMvlAtMlPS_zzPjBpQrXJzXpxQPj3OEhdjMuxo3uG3A/exec?aksi=kantor').then(r=>r.json()).then(j=>{
     if(!j||!j.ok)return;
+    if(j.cabang)window.terapkanCabang(j.cabang);
     const baru=!!j.kantor; // server baru: Status Kantor dan Status Owner terpisah
     if(j.jam){const q=x=>{const p=String(x).split(':');return (+p[0])*60+(+p[1]);};JAM.bm=q(j.jam.buka);JAM.tm=q(j.jam.tutup);}
     if(j.sekarang)JAM.sel=j.sekarang-Date.now(); // koreksi jam HP pengunjung dengan jam server
