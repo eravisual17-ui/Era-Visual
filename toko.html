@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Toko - Era Visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lg:url(logo.jpg);--bg:#ffffff;--blob:#b4e4ff;--blob2:#d9d7ff;--blob3:#c2f1e2;--ink:#0a192f;--ink2:#3d5578;--sub:#58739a;--blue:#0a7bf2;--pastel:#dbe9fa;--kartu:#ffffff;--garis:#b9d6f7;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+body{position:relative;overflow-x:hidden;margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.halaman{max-width:1120px;margin:0 auto;padding:20px 22px 60px}
+.latar{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;z-index:0;pointer-events:none}
+.gumpal{position:absolute;pointer-events:none}
+.g1{width:340px;height:300px;left:-120px;top:-60px;background:var(--blob);border-radius:58% 42% 55% 45%/50% 58% 42% 50%}
+.g2{width:420px;height:380px;right:-140px;top:120px;background:var(--blob2);border-radius:45% 55% 40% 60%/55% 45% 55% 45%}
+.g3{width:360px;height:260px;left:-60px;bottom:-40px;background:var(--blob3);border-radius:60% 40% 50% 50%/45% 55% 45% 55%}
+.atas,.isi-w,.hak{position:relative;z-index:1}
+.atas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.merek{display:flex;align-items:center;gap:10px;font-family:'Libre Baskerville',serif;font-weight:700;font-size:.9rem;letter-spacing:.06em}
+.merek i{width:36px;height:36px;border-radius:50%;background:#fff var(--lg) center/80% no-repeat;border:2px solid var(--blue)}
+.menu{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:'Libre Baskerville',serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.menu a{padding:4px 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a.aktif{border-color:var(--blue)}
+.kat{margin:34px 0 10px;font-size:.72rem;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+.judul{margin:0;font-family:'Libre Baskerville',serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.12}
+.judul span{display:block;font-size:clamp(1rem,5.9vw,2.15rem)}
+.judul b{display:block;margin-top:4px;font-weight:700;white-space:nowrap;font-size:clamp(1.6rem,9.2vw,3.1rem)}
+.lead{margin:18px 0 0;max-width:46ch;font-size:.88rem;color:var(--ink2)}
+.tombol{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.tb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 28px;border-radius:99px;font-size:.84rem;font-weight:600;transition:transform .12s;border:0;font-family:inherit;cursor:pointer}
+.tb:active{transform:scale(.97)}
+.tb.satu{background:var(--blue);color:#fff}
+.tb.dua{background:#fff;color:var(--ink);border:1px solid #8fbdf0}
+.cari{margin-top:28px;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 18px;border-radius:99px;background:#fff;border:1px solid var(--garis);box-shadow:0 4px 16px rgba(10,80,180,.08)}
+.cari input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink);padding:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.lbl{font-size:.72rem;color:var(--sub);letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
+.pl{font:inherit;font-size:.76rem;font-weight:600;padding:7px 16px;border-radius:99px;background:#fff;border:1px solid var(--garis);color:var(--ink);cursor:pointer}
+.pl.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.kaca{background:var(--kartu);border:1.5px solid var(--blue);border-radius:26px;box-shadow:0 6px 24px rgba(10,80,180,.08)}
+.kartu{overflow:hidden;display:flex;flex-direction:column}
+.foto{aspect-ratio:1/1;background:var(--pastel);display:grid;place-items:center;color:var(--sub);font-size:.74rem}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.isi{padding:14px 14px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
+.kt{font-size:.66rem;font-weight:600;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+.nama{font-family:'Libre Baskerville',serif;font-weight:700;font-size:.9rem;line-height:1.35}
+.harga{font-weight:700;font-size:1rem;color:var(--blue);margin-top:2px}
+.stok{font-size:.72rem;color:var(--sub)}.stok.habis{color:#c0392b;font-weight:700}
+.desk{margin:4px 0 8px;font-size:.78rem;line-height:1.6;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.aksi{margin-top:auto;display:flex;gap:8px;align-items:center}
+.qty{display:flex;align-items:center;border:1px solid var(--garis);border-radius:99px;background:#fff}
+.qty button{width:30px;height:36px;border:0;background:none;font-size:1rem;font-weight:700;color:var(--blue);cursor:pointer}
+.qty span{min-width:18px;text-align:center;font-size:.82rem;font-weight:600}
+.pesan{flex:1;min-height:38px;padding:0 8px;font-size:.78rem}
+.pesan[aria-disabled=true]{background:#c9d6e6;pointer-events:none}
+.kosong{grid-column:1/-1;text-align:center;color:var(--sub);font-size:.85rem;padding:40px 0}
+.hak{margin-top:34px;text-align:center;font-size:.72rem;color:var(--sub)}
+.hak p{margin:2px 0}.hak a{text-decoration:underline}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.halaman{padding:28px 40px 70px}.grid{grid-template-columns:repeat(4,1fr);gap:18px}.judul span{font-size:clamp(1.3rem,2.6vw,2.15rem)}.judul b{font-size:clamp(2.1rem,4.2vw,3.1rem)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="latar" aria-hidden="true"><div class="gumpal g1"></div><div class="gumpal g2"></div><div class="gumpal g3"></div></div>
+<div class="halaman">
+  <header class="atas">
+    <span class="merek"><i role="img" aria-label="Logo Era Visual"></i>ERA VISUAL</span>
+    <nav class="menu" aria-label="Menu utama"><a href="index.html">Beranda</a><a class="aktif" href="toko.html">Toko</a><a href="lacak.html">Lacak order</a><a href="rating.html">Rating</a><a href="kantor.html">Kantor</a></nav>
+  </header>
+  <main class="isi-w">
+    <p class="kat">Toko Era Visual</p>
+    <h1 class="judul"><span>Belanja di</span><b>Era Visual</b></h1>
+    <p class="lead">Pilih barang, lalu pesan lewat WhatsApp. Admin akan konfirmasi ketersediaan dan cara pembayarannya.</p>
+    <div class="tombol"><a class="tb satu" href="https://wa.me/6285348650816" target="_blank" rel="noopener">Tanya admin</a><a class="tb dua" href="lacak.html">Lacak order</a></div>
+    <div class="cari"><input id="q" type="search" placeholder="Cari barang" oninput="tampil()" aria-label="Cari barang"></div>
+    <div id="cabChips" class="chips"></div><div id="katChips" class="chips"></div>
+    <div id="list" class="grid"><p class="kosong">Memuat barang...</p></div>
+  </main>
+  <footer class="hak"><p>&copy; Era Visual</p><p><a href="index.html">Kembali ke beranda</a></p></footer>
+</div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbx_YIQAUUm7MsxMNWijk5Rg9rdfMvlAtMlPS_zzPjBpQrXJzXpxQPj3OEhdjMuxo3uG3A/exec';
+const WA='6285348650816';
+let D=[],CAB={ende:true,batam:true},cab='Semua',kat='Semua';const Q={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const ada=x=>x.cabang==='Semua'||(x.cabang==='Ende'&&CAB.ende)||(x.cabang==='Batam'&&CAB.batam);
+fetch(API+'?aksi=toko').then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;D=j.data||[];CAB=j.cabang||CAB;tampil()})
+  .catch(()=>{$('list').innerHTML='<p class="kosong">Toko belum bisa dimuat. Coba lagi nanti.</p>'});
+function chip(arr,cur,fn){return arr.map(v=>`<button class="pl${v===cur?' on':''}" onclick="${fn}('${esc(v)}')">${esc(v)}</button>`).join('')}
+function setCab(v){cab=v;tampil()}function setKat(v){kat=v;tampil()}
+function tampil(){
+  const q=$('q').value.toLowerCase(),vis=D.filter(ada);
+  const cs=['Semua'].concat(['Ende','Batam'].filter(c=>CAB[c.toLowerCase()]&&vis.some(x=>x.cabang===c)));
+  if(cs.indexOf(cab)<0)cab='Semua';
+  const base=vis.filter(x=>cab==='Semua'||x.cabang==='Semua'||x.cabang===cab);
+  const ks=['Semua'].concat([...new Set(base.map(x=>x.kategori).filter(Boolean))]);
+  if(ks.indexOf(kat)<0)kat='Semua';
+  $('cabChips').innerHTML=cs.length>1?'<span class="lbl">Cabang</span>'+chip(cs,cab,'setCab'):'';
+  $('katChips').innerHTML=ks.length>1?chip(ks,kat,'setKat'):'';
+  const rows=base.filter(x=>(kat==='Semua'||x.kategori===kat)&&(x.nama+' '+x.deskripsi+' '+x.kategori).toLowerCase().includes(q));
+  $('list').innerHTML=rows.length?rows.map(kartu).join(''):'<p class="kosong">Belum ada barang yang cocok.</p>';
+}
+function kartu(x){
+  const habis=x.stok!==null&&x.stok<=0,q=Q[x.id]||1;
+  const sisa=x.stok===null?'':habis?'<span class="stok habis">Habis</span>':'<span class="stok">Sisa '+x.stok+'</span>';
+  return `<article class="kaca kartu"><div class="foto">${x.foto?`<img src="${esc(x.foto)}" alt="${esc(x.nama)}" loading="lazy" onerror="this.remove()">`:'Tanpa foto'}</div>
+  <div class="isi">${x.kategori?`<span class="kt">${esc(x.kategori)}</span>`:''}<span class="nama">${esc(x.nama)}</span><span class="harga">${rp(x.harga)}</span>${sisa}
+  ${x.deskripsi?`<p class="desk">${esc(x.deskripsi)}</p>`:''}
+  <div class="aksi"><div class="qty"><button onclick="ubahQ('${x.id}',-1)" aria-label="Kurangi">-</button><span id="q-${x.id}">${q}</span><button onclick="ubahQ('${x.id}',1)" aria-label="Tambah">+</button></div>
+  <a class="tb satu pesan" ${habis?'aria-disabled="true"':`href="#" onclick="return pesan('${x.id}')"`}>${habis?'Habis':'Pesan via WA'}</a></div></div></article>`;
+}
+function ubahQ(id,d){const x=D.find(i=>i.id===id),max=x&&x.stok!==null?Math.max(1,x.stok):99;Q[id]=Math.min(max,Math.max(1,(Q[id]||1)+d));$('q-'+id).textContent=Q[id]}
+function pesan(id){
+  const x=D.find(i=>i.id===id);if(!x)return false;const n=Q[id]||1;
+  const c=x.cabang!=='Semua'?x.cabang:cab!=='Semua'?cab:'';
+  const t='Halo Era Visual, saya mau pesan:\n- '+x.nama+' x'+n+' ('+rp(x.harga*n)+')'+(c?'\nCabang: '+c:'')+'\n\nMohon info ketersediaan dan cara pembayarannya.';
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener');return false;
+}
+</script>
+</body>
+</html>

@@ -33,6 +33,7 @@ button{transition:transform .08s}button:active{transform:scale(.96)}
 <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v14a2 2 0 01-2 2H6a2 2 0 01-2-2zM16 9h4v10a2 2 0 01-2 2M8 9h4M8 13h4M8 17h4"/></symbol>
 <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.8A8 8 0 1121 12z"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
 </defs></svg>
 <div id="login" class="fixed inset-0 bg-[#0a192f] z-50 flex items-center justify-center p-4"><div class="bg-white w-full max-w-sm p-8 rounded-[28px] text-center">
@@ -120,6 +121,21 @@ button{transition:transform .08s}button:active{transform:scale(.96)}
 <p class="text-[11px] text-gray-400 mt-3 leading-5">Tanggal merah diambil dari daftar resmi SKB 3 Menteri (tahun 2026 dan 2027). Ketuk tanggal pada kalender untuk menandai libur khusus atau tetap buka.</p>
 </div>
 </div>
+<div id="viewToko" class="hidden">
+<div class="bg-white p-4 rounded-2xl border mb-4">
+<p id="tkJudul" class="font-bold text-sm mb-3">Tambah barang</p>
+<input id="tkNama" maxlength="100" placeholder="Nama barang" class="w-full bg-[#f6faff] border p-3 rounded-xl text-sm">
+<div class="grid grid-cols-2 gap-2 mt-2"><input id="tkKat" list="tkKatList" maxlength="40" placeholder="Kategori" class="w-full bg-[#f6faff] border p-3 rounded-xl text-sm"><datalist id="tkKatList"></datalist>
+<select id="tkCab" class="w-full bg-[#f6faff] border p-3 rounded-xl text-sm"><option value="Semua">Semua cabang</option><option value="Ende">Cabang Ende</option><option value="Batam">Cabang Batam</option></select></div>
+<div class="grid grid-cols-2 gap-2 mt-2"><input id="tkHarga" inputmode="numeric" placeholder="Harga (Rp)" class="w-full bg-[#f6faff] border p-3 rounded-xl text-sm"><input id="tkStok" inputmode="numeric" placeholder="Stok (kosong = tanpa batas)" class="w-full bg-[#f6faff] border p-3 rounded-xl text-sm"></div>
+<textarea id="tkDesk" rows="4" maxlength="600" placeholder="Keterangan barang" class="w-full bg-[#f6faff] border p-3 rounded-xl text-sm mt-2"></textarea>
+<div class="flex gap-2 mt-2"><input id="tkFoto" oninput="tkPrev()" placeholder="Link foto (https://...)" class="flex-1 min-w-0 bg-[#f6faff] border p-3 rounded-xl text-sm"><label class="shrink-0 bg-[#eef6ff] text-[#0a7bf2] font-bold text-[12px] px-4 rounded-xl flex items-center cursor-pointer">Unggah<input type="file" accept="image/*" class="hidden" onchange="tkUnggah(this)"></label></div>
+<img id="tkImg" alt="Pratinjau foto" class="hidden w-28 h-28 object-cover rounded-xl mt-2">
+<label class="flex items-center gap-3 text-[13px] mt-3"><input id="tkAktif" type="checkbox" checked class="w-5 h-5"> Tampilkan di toko</label>
+<div class="grid grid-cols-2 gap-2 mt-3"><button id="tkSimpan" onclick="tkSimpan()" class="bg-[#0a7bf2] text-white font-bold text-[13px] p-3 rounded-xl">Simpan barang</button><button onclick="tkBatal()" class="bg-white border text-[13px] font-bold p-3 rounded-xl">Batal / baru</button></div>
+<p class="text-[11px] text-gray-400 mt-3 leading-5">Foto dari HP otomatis diperkecil (maks. sekitar 420 px) agar muat di Sheet. Untuk foto yang lebih tajam, pakai link foto.</p></div>
+<div class="bg-white p-4 rounded-2xl border"><p class="font-bold text-sm mb-3">Daftar barang <span id="tkJml" class="font-normal text-gray-400"></span></p><div id="tkList" class="space-y-2"></div></div>
+</div>
 <div id="viewBerita" class="hidden"><div class="bg-white p-5 rounded-2xl border">
 <p id="editInfo" class="hidden text-[12px] text-yellow-700 mb-3">Sedang mengedit berita. <button onclick="batalEdit()" class="underline ml-1">Batal</button></p>
 <input id="bJudul" class="w-full bg-[#f6faff] border p-3 rounded-xl mb-3 text-sm" placeholder="Judul berita">
@@ -129,10 +145,11 @@ button{transition:transform .08s}button:active{transform:scale(.96)}
 <div class="bg-white p-4 rounded-2xl border mt-4"><p class="font-bold text-sm mb-3">Berita terbaru</p><div id="listBerita" class="space-y-2"></div></div></div>
 </div></div>
 
-<nav id="botnav" class="fixed bottom-0 inset-x-0 z-20 bg-white border-t grid grid-cols-4" style="padding-bottom:env(safe-area-inset-bottom)">
+<nav id="botnav" class="fixed bottom-0 inset-x-0 z-20 bg-white border-t grid grid-cols-5" style="padding-bottom:env(safe-area-inset-bottom)">
 <button data-t="order" onclick="showTab('order')" class="bn on"><svg class="ic"><use href="#i-receipt"/></svg>Order</button>
 <button data-t="ringkas" onclick="showTab('ringkas')" class="bn"><svg class="ic"><use href="#i-chart"/></svg>Ringkasan</button>
 <button data-t="kalender" onclick="showTab('kalender')" class="bn"><svg class="ic"><use href="#i-cal"/></svg>Kalender</button>
+<button data-t="toko" onclick="showTab('toko')" class="bn"><svg class="ic"><use href="#i-shop"/></svg>Toko</button>
 <button data-t="berita" onclick="showTab('berita')" class="bn"><svg class="ic"><use href="#i-news"/></svg>Berita</button></nav>
 <div id="notaBox" class="hidden fixed inset-0 z-[60] bg-black/50 overflow-y-auto p-4">
   <div class="max-w-md mx-auto">
@@ -243,6 +260,7 @@ function showTab(t){
   $('viewBerita').classList.toggle('hidden',t!=='berita');
   $('viewRingkas').classList.toggle('hidden',t!=='ringkas');
   $('viewKal').classList.toggle('hidden',t!=='kalender');
+  $('viewToko').classList.toggle('hidden',t!=='toko');if(t==='toko')tkMuat();
   $('tOrder').className=tabCls(t==='order');$('tBerita').className=tabCls(t==='berita');$('tRingkas').className=tabCls(t==='ringkas');$('tKal').className=tabCls(t==='kalender');
   if(t==='kalender')muatKal();
   if(t==='berita')loadBerita();
@@ -595,5 +613,50 @@ async function kalSimpanSet(){
   else{alert('Gagal menyimpan: '+((j&&j.error)||'tidak bisa terhubung ke server'));renderKal();}
 }
 function kalMing(i){const a=kalSet.mingguan;kalSet.mingguan=a.includes(i)?a.filter(x=>x!==i):a.concat(i);kalSimpanSet();}
+/* ===== Toko ===== */
+let TK=[],tkId='',tkFotoVal='';
+async function tkMuat(){
+  const j=await kirim({action:'daftarToko'});
+  if(j&&j.ok===true){TK=j.data;tkRender()}else $('tkList').textContent='Gagal memuat: '+((j&&j.error)||'tidak bisa terhubung ke server');
+}
+function tkRender(){
+  $('tkJml').textContent='('+TK.length+')';
+  $('tkKatList').innerHTML=[...new Set(TK.map(x=>x.kategori).filter(Boolean))].map(k=>`<option value="${esc(k)}">`).join('');
+  $('tkList').innerHTML=TK.length?TK.slice().reverse().map(x=>`<div class="flex gap-3 items-center bg-[#f6faff] border rounded-xl p-2 ${x.aktif?'':'opacity-60'}">
+    <div class="w-14 h-14 rounded-lg bg-white border overflow-hidden shrink-0 flex items-center justify-center text-[9px] text-gray-300">${x.foto?`<img src="${esc(x.foto)}" class="w-full h-full object-cover" alt="">`:'foto'}</div>
+    <div class="min-w-0 flex-1"><p class="font-bold text-[13px] truncate">${esc(x.nama)}</p><p class="text-[11px] text-gray-500">${rp(x.harga)} · ${x.stok===null?'stok bebas':'stok '+x.stok} · ${esc(x.cabang)}${x.kategori?' · '+esc(x.kategori):''}</p>
+    <p class="text-[10px] font-bold ${x.aktif?'text-green-600':'text-gray-400'}">${x.aktif?'TAMPIL':'DISEMBUNYIKAN'}</p></div>
+    <div class="flex flex-col gap-1 shrink-0"><button onclick="tkUbah('${x.id}')" class="text-[11px] font-bold text-[#0a7bf2] bg-white border rounded-lg px-3 py-1">Ubah</button><button onclick="tkToggle('${x.id}')" class="text-[11px] font-bold bg-white border rounded-lg px-3 py-1">${x.aktif?'Sembunyi':'Tampilkan'}</button><button onclick="tkHapus('${x.id}')" class="text-[11px] font-bold text-red-600 bg-white border rounded-lg px-3 py-1">Hapus</button></div></div>`).join(''):'<p class="text-sm text-gray-400 text-center py-4">Belum ada barang.</p>';
+}
+function tkPrev(){const v=$('tkFoto').value.trim(),i=$('tkImg');tkFotoVal=v;if(/^https?:\/\//.test(v)){i.src=v;i.classList.remove('hidden')}else i.classList.add('hidden')}
+function tkUnggah(inp){
+  const f=inp.files[0];if(!f)return;const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{
+    let m=420,q=.7,u='';
+    for(let k=0;k<6;k++){const r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);u=c.toDataURL('image/jpeg',q);if(u.length<42000)break;m*=.85;q-=.05}
+    if(u.length>=45000){alert('Foto terlalu besar. Pakai link foto saja.');return}
+    tkFotoVal=u;$('tkFoto').value='(foto dari HP)';$('tkImg').src=u;$('tkImg').classList.remove('hidden');
+  };im.src=fr.result};
+  fr.readAsDataURL(f);inp.value='';
+}
+function tkBatal(){tkId='';tkFotoVal='';['tkNama','tkKat','tkHarga','tkStok','tkDesk','tkFoto'].forEach(i=>$(i).value='');$('tkCab').value='Semua';$('tkAktif').checked=true;$('tkImg').classList.add('hidden');$('tkJudul').textContent='Tambah barang'}
+function tkUbah(id){
+  const x=TK.find(i=>i.id===id);if(!x)return;tkId=id;tkFotoVal=x.foto;
+  $('tkNama').value=x.nama;$('tkKat').value=x.kategori;$('tkCab').value=x.cabang;$('tkHarga').value=x.harga||'';$('tkStok').value=x.stok===null?'':x.stok;$('tkDesk').value=x.deskripsi;
+  $('tkFoto').value=x.foto.startsWith('data:')?'(foto dari HP)':x.foto;$('tkAktif').checked=x.aktif;
+  if(x.foto){$('tkImg').src=x.foto;$('tkImg').classList.remove('hidden')}else $('tkImg').classList.add('hidden');
+  $('tkJudul').textContent='Ubah barang';window.scrollTo({top:0,behavior:'smooth'});
+}
+const tkItem=(x,o)=>Object.assign({id:x.id,nama:x.nama,kategori:x.kategori,cabang:x.cabang,harga:x.harga,stok:x.stok===null?'':x.stok,deskripsi:x.deskripsi,foto:x.foto,aktif:x.aktif},o||{});
+async function tkSimpan(){
+  const nama=$('tkNama').value.trim();if(!nama){alert('Nama barang wajib diisi');return}
+  const b=$('tkSimpan');b.disabled=true;b.textContent='Menyimpan...';
+  const j=await kirim({action:'simpanToko',item:{id:tkId,nama,kategori:$('tkKat').value,cabang:$('tkCab').value,harga:num($('tkHarga').value),stok:$('tkStok').value.trim()===''?'':num($('tkStok').value),deskripsi:$('tkDesk').value,foto:tkFotoVal,aktif:$('tkAktif').checked}});
+  b.disabled=false;b.textContent='Simpan barang';
+  if(j&&j.ok===true){tkBatal();tkMuat()}else alert('Gagal menyimpan: '+((j&&j.error)||'tidak bisa terhubung ke server'));
+}
+async function tkToggle(id){const x=TK.find(i=>i.id===id);if(!x)return;const j=await kirim({action:'simpanToko',item:tkItem(x,{aktif:!x.aktif})});if(j&&j.ok===true)tkMuat();else alert('Gagal: '+((j&&j.error)||'tidak bisa terhubung'))}
+async function tkHapus(id){if(!confirm('Hapus barang ini?'))return;const j=await kirim({action:'hapusToko',id});if(j&&j.ok===true)tkMuat()}
 if(KUNCI)masuk();
 </script></body></html>
