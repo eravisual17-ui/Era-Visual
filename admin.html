@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Era Visual Admin</title>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Era Visual Admin</title><meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="admin-manifest.webmanifest">
 <meta name="theme-color" content="#0a7bf2">
 <link rel="icon" href="icon-192.png">
@@ -232,7 +232,7 @@ function render(){
         <p class="font-bold text-[13px]">${esc(d.no)}${isLama(d)?' <span class="ml-1 text-[10px] bg-yellow-400 text-yellow-900 px-2 py-0.5 rounded-full">Menunggu lama</span>':''}${isBaru(d)?' <span class="ml-1 text-[10px] bg-red-500 text-white px-2 py-0.5 rounded-full">BARU</span>':''}</p>
         <p class="text-[11px] text-gray-400 mt-1">${esc(fmt(d.tgl))}</p>
         <p class="font-bold text-[14px] mt-2">${esc(d.nama)} <span class="text-[11px] font-normal text-gray-500">${esc(d.cabang)}</span></p>
-        <p class="text-[11px] text-gray-500 mt-1">${esc(d.layanan)}${d.detail?' - '+esc(d.detail):''}</p>
+        <p class="text-[11px] text-gray-500 mt-1">${esc(d.layanan)}${d.detail?' - '+esc(d.detail).replace(/https:\/\/maps\.google\.com\/\?q=[-0-9.,]+/g,'<a href="$&" target="_blank" rel="noopener" class="underline text-[#0a7bf2] font-bold">Buka peta</a>'):''}</p>
         <p class="text-[11px] text-[#0a7bf2] font-bold mt-2">${d.wa?esc(d.wa):'Nomor WA kosong'}</p></div>
         <span class="text-[10px] font-bold px-3 py-1 rounded-full h-fit ${badge}">${esc(d.status)}</span></div>
       <div class="flex gap-2 mt-4">

@@ -154,6 +154,13 @@ select.isian{appearance:none;-webkit-appearance:none;background:#fff url("data:i
 
         <p id="info-layanan" class="hidden infol"></p>
 
+        <div id="blok-lokasi" class="hidden">
+          <label for="lokasi" class="sr-only">Lokasi atau alamat lengkap</label>
+          <textarea id="lokasi" class="isian" rows="2" maxlength="200" autocomplete="street-address" placeholder="Lokasi / alamat lengkap + patokan *  Contoh: Jl. Mawar No. 5 RT 02, dekat Masjid Al-Ikhlas"></textarea>
+          <button type="button" id="btnGPS" class="tb" onclick="pakaiLokasi()" style="margin-top:10px;width:100%;background:#fff;color:var(--ink);border:1px solid #8fbdf0">Pakai lokasi saya (titik peta)</button>
+          <p id="info-gps" class="infol hidden"></p>
+        </div>
+
         <label for="detail" class="sr-only">Detail kebutuhan</label>
         <textarea id="detail" class="isian" rows="3" maxlength="500" placeholder="Detail kebutuhan. CV ATS untuk melamar kerja / ganti stop kontak kamar / kipas bunyi kasar"></textarea>
 
@@ -231,6 +238,23 @@ function terapkanCabang(c){
   [['Ende','ende','Cabang Ende'],['Batam','batam','Cabang Batam (Bengkong)']].forEach(a=>{const o=[...s.options].find(x=>x.value===a[0]);if(o){o.disabled=!c[a[1]];o.textContent=a[2]+(c[a[1]]?'':' (tidak aktif)')}});
   const p=s.options[s.selectedIndex];if(p&&p.disabled)s.value=cabangFisik()||'Sistem Online';
 }
+/* ===== Lokasi pemesan (wajib untuk pesanan lewat cabang) ===== */
+let petaLink='';
+function tampilLokasi(){document.getElementById('blok-lokasi').classList.toggle('hidden',document.getElementById('cabang').value==='Sistem Online')}
+function pakaiLokasi(){
+  const i=document.getElementById('info-gps'),b=document.getElementById('btnGPS');
+  if(petaLink){petaLink='';b.textContent='Pakai lokasi saya (titik peta)';i.classList.add('hidden');return;}
+  i.classList.remove('hidden');
+  if(!navigator.geolocation){i.textContent='Browser tidak mendukung lokasi. Cukup tulis alamat lengkapnya ya kak.';return;}
+  b.disabled=true;b.textContent='Mencari lokasi...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    petaLink='https://maps.google.com/?q='+pos.coords.latitude.toFixed(6)+','+pos.coords.longitude.toFixed(6);
+    b.disabled=false;b.textContent='Titik lokasi terpasang (ketuk untuk hapus)';i.textContent='Titik peta ikut dikirim ke admin. Tetap tulis alamat dan patokan di kolom atas ya kak.';
+  },()=>{b.disabled=false;b.textContent='Pakai lokasi saya (titik peta)';i.textContent='Lokasi tidak bisa diambil (izin ditolak atau sinyal GPS lemah). Cukup tulis alamat lengkapnya ya kak.'},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+{const u=ubahLayanan;ubahLayanan=function(){u();tampilLokasi()};const t=terapkanCabang;terapkanCabang=function(c){t(c);tampilLokasi()};}
+document.getElementById('cabang').addEventListener('change',tampilLokasi);
+tampilLokasi();
 muatStatusKantor();setInterval(muatStatusKantor,60000);
 
 function ubahLayanan(){
@@ -254,11 +278,15 @@ function kirimWA(){
   const layanan=document.getElementById('layanan').value;
   const cabang=document.getElementById('cabang').value;
   const detail=document.getElementById('detail').value.trim();
+  const lokasi=document.getElementById('lokasi').value.trim().replace(/\s+/g,' ');
   const waNorm=rapikanWA(document.getElementById('wauser').value);
   if(!nama||!layanan){tampilError('Nama dan Layanan wajib diisi ya kak.');return;}
   if(!waNorm){tampilError('Nomor WA belum benar. Contoh: 0853xxxxxxx');return;}
   if(layanan!=='editor'&&cabang==='Sistem Online'){tampilError(cabangFisik()?'Electrical dan Mechanical dikerjakan langsung di lokasi cabang. Pilih Cabang Ende atau Cabang Batam.':'Saat ini semua cabang sedang tidak aktif. Layanan Editor tetap bisa lewat Sistem Online.');return;}
   if((cabang==='Ende'&&!CAB.ende)||(cabang==='Batam'&&!CAB.batam)){tampilError('Cabang '+cabang+' sedang tidak aktif. Pilih cabang lain.');return;}
+  const perluLokasi=cabang!=='Sistem Online';
+  if(perluLokasi&&lokasi.length<10){tampilError('Lokasi wajib diisi ya kak. Tulis alamat lengkap dan patokan, atau pakai tombol lokasi.');document.getElementById('lokasi').focus();return;}
+  const detailFull=(perluLokasi?'[Lokasi: '+lokasi+(petaLink?' | Peta: '+petaLink:'')+'] ':'')+detail;
 
   const tgl=w.getFullYear()+'-'+p2(w.getMonth()+1)+'-'+p2(w.getDate());
   const kodeTgl=p2(w.getDate())+p2(w.getMonth()+1)+String(w.getFullYear()).slice(-2);
@@ -274,10 +302,10 @@ function kirimWA(){
     const urut=u.urut;
     // Nomor dari server: EV-ddmmyy-0001 dst (tidak pernah sama). Kalau server gagal: EV-ddmmyy-Xabcde (unik dari waktu)
     const no='EV-'+kodeTgl+'-'+(urut?String(urut).padStart(4,'0')+(u.kode||''):'X'+Date.now().toString(36).slice(-5).toUpperCase());
-    const teks='Halo Era Visual! BOOKING BARU\n\nNo Order: '+no+'\nNama: '+nama+'\nLayanan: '+LABEL[layanan]+'\nCabang: '+cabang+'\nTgl: '+tgl+'\nDetail: '+(detail||'-')+'\nWA: '+waLokal+'\n\nMohon diproses ya kak!';
+    const teks='Halo Era Visual! BOOKING BARU\n\nNo Order: '+no+'\nNama: '+nama+'\nLayanan: '+LABEL[layanan]+'\nCabang: '+cabang+(perluLokasi?'\nLokasi: '+lokasi+(petaLink?'\nPeta: '+petaLink:''):'')+'\nTgl: '+tgl+'\nDetail: '+(detail||'-')+'\nWA: '+waLokal+'\n\nMohon diproses ya kak!';
     const urlWA='https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent(teks);
     btn.textContent='Menyimpan pesanan...';
-    const simpan=simpanKeSheet({noOrder:no,tgl:tgl,nama:aman(nama),layanan:layanan,cabang:cabang,detail:aman(detail),wa:waLokal});
+    const simpan=simpanKeSheet({noOrder:no,tgl:tgl,nama:aman(nama),layanan:layanan,cabang:cabang,detail:aman(detailFull),wa:waLokal});
     if(win&&!win.closed){win.location.href=urlWA;}
     else{await simpan;location.href=urlWA;return;}
     tampilHasil(await simpan,no,urlWA);
