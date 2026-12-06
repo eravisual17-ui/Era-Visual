@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://eravisual17-ui.github.io/Era-Visual/</loc>
-    <lastmod>2026-11-14</lastmod>
-  </url>
-  <url>
-    <loc>https://eravisual17-ui.github.io/Era-Visual/pesan.html</loc>
-    <lastmod>2026-11-14</lastmod>
-  </url>
-  <url>
-    <loc>https://eravisual17-ui.github.io/Era-Visual/kantor.html</loc>
-    <lastmod>2026-11-14</lastmod>
-  </url>
+  <url><loc>https://eravisual17-ui.github.io/Era-Visual/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://eravisual17-ui.github.io/Era-Visual/pesan.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://eravisual17-ui.github.io/Era-Visual/toko.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://eravisual17-ui.github.io/Era-Visual/lacak.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://eravisual17-ui.github.io/Era-Visual/rating.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://eravisual17-ui.github.io/Era-Visual/kantor.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
