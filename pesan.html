@@ -248,8 +248,8 @@ function pakaiLokasi(){
   if(!navigator.geolocation){i.textContent='Browser tidak mendukung lokasi. Cukup tulis alamat lengkapnya ya kak.';return;}
   b.disabled=true;b.textContent='Mencari lokasi...';
   navigator.geolocation.getCurrentPosition(pos=>{
-    petaLink='https://maps.google.com/?q='+pos.coords.latitude.toFixed(6)+','+pos.coords.longitude.toFixed(6);
-    b.disabled=false;b.textContent='Titik lokasi terpasang (ketuk untuk hapus)';i.textContent='Titik peta ikut dikirim ke admin. Tetap tulis alamat dan patokan di kolom atas ya kak.';
+    petaLink=pos.coords.latitude.toFixed(6)+','+pos.coords.longitude.toFixed(6);
+    b.disabled=false;b.textContent='Titik lokasi terpasang (ketuk untuk hapus)';i.textContent='Koordinat titik peta ikut dikirim ke admin. Tetap tulis alamat dan patokan di kolom atas ya kak.';
   },()=>{b.disabled=false;b.textContent='Pakai lokasi saya (titik peta)';i.textContent='Lokasi tidak bisa diambil (izin ditolak atau sinyal GPS lemah). Cukup tulis alamat lengkapnya ya kak.'},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 {const u=ubahLayanan;ubahLayanan=function(){u();tampilLokasi()};const t=terapkanCabang;terapkanCabang=function(c){t(c);tampilLokasi()};}
@@ -302,7 +302,7 @@ function kirimWA(){
     const urut=u.urut;
     // Nomor dari server: EV-ddmmyy-0001 dst (tidak pernah sama). Kalau server gagal: EV-ddmmyy-Xabcde (unik dari waktu)
     const no='EV-'+kodeTgl+'-'+(urut?String(urut).padStart(4,'0')+(u.kode||''):'X'+Date.now().toString(36).slice(-5).toUpperCase());
-    const teks='Halo Era Visual! BOOKING BARU\n\nNo Order: '+no+'\nNama: '+nama+'\nLayanan: '+LABEL[layanan]+'\nCabang: '+cabang+(perluLokasi?'\nLokasi: '+lokasi+(petaLink?'\nPeta: '+petaLink:''):'')+'\nTgl: '+tgl+'\nDetail: '+(detail||'-')+'\nWA: '+waLokal+'\n\nMohon diproses ya kak!';
+    const teks='Halo Era Visual! BOOKING BARU\n\nNo Order: '+no+'\nNama: '+nama+'\nLayanan: '+LABEL[layanan]+'\nCabang: '+cabang+(perluLokasi?'\nLokasi: '+lokasi+(petaLink?'\nKoordinat: '+petaLink:''):'')+'\nTgl: '+tgl+'\nDetail: '+(detail||'-')+'\nWA: '+waLokal+'\n\nMohon diproses ya kak!';
     const urlWA='https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent(teks);
     btn.textContent='Menyimpan pesanan...';
     const simpan=simpanKeSheet({noOrder:no,tgl:tgl,nama:aman(nama),layanan:layanan,cabang:cabang,detail:aman(detailFull),wa:waLokal});

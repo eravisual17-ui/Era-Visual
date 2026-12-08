@@ -205,6 +205,10 @@ async function loadData(silent){
   }
 }
 
+function linkPeta(h){
+  return h.replace(/Peta: (?:https:\/\/maps\.google\.com\/\?q=)?(-?\d+\.\d+),(-?\d+\.\d+)/g,(m,la,lo)=>
+    'Peta: <a href="geo:'+la+','+lo+'?q='+la+','+lo+'" class="underline text-[#0a7bf2] font-bold">Buka peta</a> &middot; <button type="button" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\''+la+','+lo+'\');this.textContent=\'Tersalin\'" class="underline text-[#0a7bf2] font-bold">Salin koordinat</button> <span class="text-gray-400">('+la+', '+lo+')</span>');
+}
 function render(){
   const q=$('q').value.toLowerCase();
   $('total').textContent=all.length;
@@ -232,7 +236,7 @@ function render(){
         <p class="font-bold text-[13px]">${esc(d.no)}${isLama(d)?' <span class="ml-1 text-[10px] bg-yellow-400 text-yellow-900 px-2 py-0.5 rounded-full">Menunggu lama</span>':''}${isBaru(d)?' <span class="ml-1 text-[10px] bg-red-500 text-white px-2 py-0.5 rounded-full">BARU</span>':''}</p>
         <p class="text-[11px] text-gray-400 mt-1">${esc(fmt(d.tgl))}</p>
         <p class="font-bold text-[14px] mt-2">${esc(d.nama)} <span class="text-[11px] font-normal text-gray-500">${esc(d.cabang)}</span></p>
-        <p class="text-[11px] text-gray-500 mt-1">${esc(d.layanan)}${d.detail?' - '+esc(d.detail).replace(/https:\/\/maps\.google\.com\/\?q=[-0-9.,]+/g,'<a href="$&" target="_blank" rel="noopener" class="underline text-[#0a7bf2] font-bold">Buka peta</a>'):''}</p>
+        <p class="text-[11px] text-gray-500 mt-1">${esc(d.layanan)}${d.detail?' - '+linkPeta(esc(d.detail)):''}</p>
         <p class="text-[11px] text-[#0a7bf2] font-bold mt-2">${d.wa?esc(d.wa):'Nomor WA kosong'}</p></div>
         <span class="text-[10px] font-bold px-3 py-1 rounded-full h-fit ${badge}">${esc(d.status)}</span></div>
       <div class="flex gap-2 mt-4">
